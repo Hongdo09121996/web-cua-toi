@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Căn hộ Vinhomes Grand Park</title>
+<meta name="description" content="Căn hộ Vinhomes Grand Park cho thuê và mua bán, cập nhật thường xuyên.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbfaf7; --card: #fff; --ink: #1c1a17; --mute: #6f6a62; --line: #e7e3da;
+  --accent: #a07c3b; --soft: #f3f0e9; --dark: #1c1a17;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+*, ::before, ::after { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 24px; }
+html.lock { overflow: hidden; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; }
+
+/* ---------- Header ---------- */
+header { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.brand { text-decoration: none; }
+.wm { display: grid; line-height: 1.1; }
+.wm b { font: 700 24px var(--serif); }
+.wm i { font-style: normal; font-size: 10.5px; letter-spacing: .34em; text-transform: uppercase; color: var(--accent); margin-top: 3px; }
+header nav { display: flex; gap: 30px; margin-left: auto; }
+header nav a { text-decoration: none; font-size: 14px; color: var(--mute); transition: color .2s; }
+header nav a:hover { color: var(--ink); }
+.lang { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: #fff; margin-left: 24px; }
+.lang button { border: 0; background: none; padding: 5px 10px; border-radius: 999px; font: 700 12px/1 var(--sans); color: var(--mute); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--dark); color: #fff; }
+@media (max-width: 760px) {
+  header nav { display: none; }
+  .lang { margin-left: auto; }
+}
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--dark); border-radius: 999px; padding: 12px 22px; font: 500 15px/1 var(--sans); cursor: pointer; text-decoration: none; background: var(--dark); color: #fff; transition: background .2s, border-color .2s; }
+.btn:hover { background: #000; }
+.btn.alt { background: #fff; color: var(--ink); border-color: var(--line); }
+.btn.alt:hover { border-color: var(--ink); }
+.btn.more { width: 100%; background: transparent; color: var(--ink); border-color: var(--line); padding: 11px 14px; font-size: 14px; }
+.btn.more:hover { border-color: var(--ink); }
+.btn.more span { display: inline-block; transition: transform .25s; }
+.btn.more:hover span { transform: translateX(4px); }
+.btn:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Hero ---------- */
+.hero { text-align: center; padding: clamp(28px, 5vw, 56px) 0 clamp(24px, 4vw, 48px); }
+.hero::after { content: ""; display: block; width: 1px; height: 56px; margin: clamp(44px, 7vw, 72px) auto 0; background: linear-gradient(var(--accent), rgba(160,124,59,0)); }
+.ring { position: relative; width: min(460px, 88vw); aspect-ratio: 1; margin: 0 auto; display: grid; place-items: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ring .s { stroke-dasharray: var(--l) 4000; stroke-dashoffset: var(--l); animation: draw 1.5s cubic-bezier(.6,.1,.2,1) forwards; animation-delay: var(--d, 0s); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.ring .txt { position: relative; padding: 0 12%; animation: fade 1.2s .5s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+.hero h1 { margin: 0; font: 500 clamp(32px, 10.5vw, 60px)/1.08 var(--serif); text-wrap: balance; }
+.hero h1 em { display: block; font-style: italic; font-weight: 500; color: var(--accent); }
+.hero .sub { margin: 16px 0 0; font: 400 clamp(14px, 3.8vw, 19px)/1.5 var(--sans); letter-spacing: .06em; color: var(--mute); }
+
+/* ---------- Sections ---------- */
+.sec { margin: 72px 0 22px; }
+.sec h2 { font-size: clamp(26px, 4vw, 34px); line-height: 1.2; margin: 0 0 8px; }
+.sec h2::after { content: ""; display: block; width: 36px; height: 2px; margin-top: 14px; background: var(--accent); }
+.sec > p { margin: 0; color: var(--mute); font-size: 15.5px; max-width: 42em; }
+
+/* ---------- Filters ---------- */
+.filters { margin-top: 22px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.frow { display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 12px; align-items: end; }
+.seg { display: inline-flex; padding: 4px; background: var(--soft); border-radius: 999px; }
+.seg button { border: 0; background: none; padding: 9px 20px; border-radius: 999px; font: 500 14px/1 var(--sans); color: var(--mute); cursor: pointer; transition: background .2s, color .2s; }
+.seg button[aria-pressed="true"] { background: var(--dark); color: #fff; }
+.field span { display: block; margin: 0 0 6px; font-size: 12.5px; color: var(--mute); }
+select { width: 100%; appearance: none; -webkit-appearance: none; padding: 10px 34px 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: 400 14px/1.3 var(--sans); color: var(--ink); cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c1a17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 14px; }
+.chips { display: flex; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: 500 13px/1.2 var(--sans); color: var(--ink); cursor: pointer; transition: border-color .2s; }
+.chip:hover { border-color: var(--ink); }
+.chip small { margin-left: 5px; font-size: 11px; color: var(--mute); }
+.chip[aria-pressed="true"] { background: var(--dark); border-color: var(--dark); color: #fff; }
+.chip[aria-pressed="true"] small { color: rgba(255,255,255,.7); }
+@media (max-width: 760px) {
+  .frow { grid-template-columns: 1fr 1fr; }
+  .frow .seg { grid-column: 1 / -1; justify-self: start; }
+  .frow .field:last-child { grid-column: 1 / -1; }
+}
+
+.favbar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; padding: 10px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 13.5px; }
+.favbar svg { width: 15px; height: 15px; fill: var(--accent); stroke: var(--accent); stroke-width: 1.8; vertical-align: -2px; margin-right: 6px; }
+.favbar .sp { flex: 1; }
+.lnk { border: 0; background: none; padding: 4px 2px; font: 500 13.5px var(--sans); color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 14px; font-size: 14px; color: var(--mute); }
+.sort { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.sort select { width: auto; min-width: 150px; }
+.bar > span, .sort > span { white-space: nowrap; }
+@media (max-width: 480px) {
+  .sort select { min-width: 0; }
+  .field select { padding-right: 28px; background-position: right 9px center; font-size: 13.5px; }
+}
+
+/* ---------- Cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; transition: box-shadow .3s; }
+.card:hover { box-shadow: 0 14px 34px -16px rgba(28,26,23,.25); }
+.ph { position: relative; aspect-ratio: 16 / 10; background: var(--soft); overflow: hidden; }
+.ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.card:hover .ph img { transform: scale(1.04); }
+.noph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; color: var(--mute); font-size: 12.5px; }
+.noph svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+.tag { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 500; }
+.fav { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.95); cursor: pointer; }
+.fav svg { width: 17px; height: 17px; fill: none; stroke: var(--ink); stroke-width: 1.8; transition: fill .2s, stroke .2s; }
+.fav[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--accent); }
+.cnt { position: absolute; right: 10px; bottom: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(28,26,23,.6); color: #fff; font-size: 11.5px; }
+.cb { display: flex; flex-direction: column; flex: 1; padding: 16px 14px 14px; }
+.cb h3 { margin: 0; font-size: 16px; }
+.price { margin: 8px 0 10px; font: 700 21px/1.3 var(--serif); }
+.specs { display: grid; gap: 4px; margin: 0 0 14px; font-size: 13px; }
+.specs div { display: grid; grid-template-columns: 62px 1fr; gap: 10px; }
+.specs dt { color: var(--mute); }
+.specs dd { margin: 0; }
+.cb .btn.more { margin-top: auto; }
+.empty { grid-column: 1 / -1; padding: 44px 16px; text-align: center; color: var(--mute); border: 1px dashed var(--line); border-radius: 14px; }
+.empty p { margin: 0 0 4px; }
+.empty .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+/* ---------- About ---------- */
+.vals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+.val { padding: 20px 18px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.val svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.val h3 { margin: 14px 0 6px; font: 700 15px/1.4 var(--sans); }
+.val p { margin: 0; font-size: 13.5px; color: var(--mute); }
+@media (max-width: 760px) { .vals { grid-template-columns: 1fr; } }
+
+footer { margin-top: 56px; padding: 28px 0 110px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+footer .co { margin: 0 0 4px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .02em; }
+footer p { margin: 0; max-width: 44em; }
+
+/* ---------- Floating buttons ---------- */
+.fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20; display: grid; gap: 10px; }
+.fab a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--ink); text-decoration: none; font: 700 12px var(--sans); box-shadow: 0 4px 16px rgba(0,0,0,.12); transition: transform .2s; }
+.fab a:hover { transform: translateY(-2px); }
+.fab svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+/* ---------- Detail ---------- */
+dialog#dt { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--ink); overflow-y: auto; }
+dialog#dt::backdrop { background: var(--bg); }
+#dtIn { max-width: 940px; }
+.dt-top { display: flex; justify-content: space-between; padding: 14px 0; }
+.pill { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: 500 13px/1.2 var(--sans); color: var(--ink); cursor: pointer; }
+.pill:hover { border-color: var(--ink); }
+.gal .main { position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: var(--soft); touch-action: pan-y; }
+.gal .main img { width: 100%; height: 100%; object-fit: cover; }
+.gal .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); cursor: pointer; }
+.gal .nav svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 2; }
+.gal .prev { left: 12px; }
+.gal .next { right: 12px; }
+.thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+.thumbs button { flex: none; width: 72px; height: 50px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: var(--soft); opacity: .6; cursor: pointer; transition: opacity .2s; }
+.thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs button[aria-current="true"] { border-color: var(--ink); opacity: 1; }
+.dt-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-top: 26px; }
+.dt-head h2 { margin: 0; font-size: clamp(26px, 4vw, 34px); line-height: 1.2; }
+.dt-head .price { margin: 0; font-size: clamp(22px, 3.4vw, 28px); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tags span { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 13px; color: var(--mute); }
+.box { margin-top: 20px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.box h3 { margin: 0 0 16px; font-size: 19px; }
+.info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 20px; margin: 0; }
+.info dt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.info dd { margin: 3px 0 0; font-weight: 500; }
+@media (max-width: 600px) { .info { grid-template-columns: 1fr 1fr; } }
+.desc p { margin: 0; font-size: 15px; white-space: pre-line; }
+.cost, .yield .big { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cost div, .yield .big div { padding: 14px; background: var(--soft); border-radius: 10px; }
+.cost span, .yield .big small { display: block; font-size: 12.5px; color: var(--mute); }
+.cost b, .yield .big b { display: block; margin-top: 2px; font: 700 20px/1.3 var(--serif); }
+.yield > p { margin: 0 0 14px; font-size: 14px; color: var(--mute); }
+.yield > .note { margin: 16px 0 0; font-size: 13.5px; }
+.yield label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--mute); }
+.yield label b { font: 700 20px/1.3 var(--serif); color: var(--ink); }
+.yield input[type="range"] { width: 100%; margin: 10px 0 16px; accent-color: var(--accent); }
+.meter { height: 6px; margin-top: 14px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .2s; }
+.note { margin: 14px 0 0; font-size: 13.5px; color: var(--mute); }
+.also-t { margin: 40px 0 14px; font-size: 22px; }
+.disc { margin: 28px auto 0; max-width: 40em; text-align: center; font-size: 12.5px; color: var(--mute); }
+.cta-bar { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; padding: 24px 0 calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(251,250,247,0), var(--bg) 40%); }
+.cta-bar .btn { padding: 15px; }
+.toast { position: fixed; left: 50%; bottom: 96px; z-index: 30; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 14px; background: var(--dark); color: #fff; font-size: 13px; text-align: center; opacity: 0; transform: translate(-50%, 8px); transition: opacity .25s, transform .25s; pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Reveal on scroll ---------- */
+html.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+html.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ring .s, .ring .txt { animation: none; stroke-dashoffset: 0; }
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     PHẦN 1: THÔNG TIN CỦA BẠN — sửa chữ giữa hai dấu ngoặc kép "..."
+     ===================================================================== -->
+<script>
+const CAU_HINH = {
+  tenThuongHieu:  "Đạt",               // Tên lớn ở đầu trang và giữa vòng tròn
+  chuPhu:         "Vinhomes",          // Chữ nghiêng màu vàng trong vòng tròn
+  chuPhuDauTrang: "Vinhomes Quận 9",   // Chữ nhỏ màu vàng dưới tên ở góc trái trên cùng
+  khauHieu:       "Chọn nhà đúng gu",
+  khauHieuEn:     "Find a home that's your style",
+  tenGoi:         "Đạt",               // Tên trong câu "Mình là ..."
+  tenGoiEn:       "Dat",
+  khuVuc:         "Vinhomes Grand Park",
+  congTy:         "Công ty TNHH Địa Ốc An Tín Gia",
+  congTyEn:       "An Tin Gia Real Estate Co., Ltd",
+  diaChi:         "Số 46 đường T2 (Khu C), dự án Khu dân cư và Công viên Phước Thiện, khu phố Phước Thiện, Phường Long Bình, Thành phố Hồ Chí Minh, Việt Nam",
+  diaChiEn:       "No. 46, Street T2 (Zone C), Phuoc Thien Residential and Park Project, Phuoc Thien Quarter, Long Binh Ward, Ho Chi Minh City, Vietnam",
+  soDienThoai:    "0911 023 367",      // Số cho nút "Gọi ngay"
+  soZalo:         "0911023367"         // Số Zalo cho nút "Nhắn Zalo"
+};
+
+/* =====================================================================
+   PHẦN 2: DANH SÁCH CĂN HỘ — mỗi căn là một khối { ... }
+   hinhThuc: "thue" (cho thuê) hoặc "mua" (bán)
+   gia: tính bằng TRIỆU (ví dụ 7.5 = 7,5 triệu; 3950 = 3,95 tỷ)
+   anh: mã ảnh Google Drive, hoặc đường dẫn ảnh của bạn (ví dụ "anh/can1.jpg")
+   giaTot: true để hiện nhãn "Giá tốt" và đưa căn lên đầu
+   ===================================================================== */
+const DANH_SACH_CAN = [
+/*BAT-DAU-DU-LIEU*/
+  { id: "g0", hinhThuc: "thue", phanKhu: "The Rainbow", toa: "S2.03", tang: 24, loai: "1PN+", dienTich: 47, huong: "Tây Nam", view: "Nội khu", noiThat: "Như ảnh", gia: 7.5, datCoc: "2 tháng", anh: ["1c16cn1U7H_A0ceDd1xDRv8hEXkbPchmi", "1ByF-wQ6hza5Z1cr166Zrcn-57t1ZRPqO", "1TZNSvkLfRtpCZjgnmBlhDzNXNS6-BeoQ", "1rLMQ0Wey-C4QUNutHhS_OucDbdO39CN5", "1R58yUIm8lArhdVugL4zUn_UVaxdWgvNo"] },
+  { id: "g1", hinhThuc: "thue", phanKhu: "The Rainbow", toa: "S5.03", tang: 23, loai: "1PN+", dienTich: 47, huong: "Đông Bắc", view: "Công viên cầu vồng", noiThat: "Bếp rèm + giường + tủ + giàn phơi", gia: 6.5, datCoc: "2 tháng", anh: ["1bWG8JfYsNFDJjnE0mmUHymNEBJbIwEaz", "14ItK1gRq9k87uksNNVe8IT-34YBLVILY", "1EnX7545_ygRUi9-KC6o4UZeq1JG56dKH", "1VqnG251rSzCiWJbPCOT-aD_ivrSHRLch", "1JSom_y3mWCuxabEeGAHKDywVxMAQCVIs"] },
+  { id: "g2", hinhThuc: "thue", phanKhu: "Lumière Boulevard", toa: "D2", tang: 21, loai: "2PN", dienTich: 73, gia: 9.5, datCoc: "2 tháng", anh: ["11pkOtLtyyDF0A1XU3lDQ0KDVk5fLcRKa", "1PfH76O5mjRYZryeIapfFbSOzDW6DyLUt", "10JgadbQvWszmH78w9GuWH1_aH4RhYpc3", "1EFkXKJb6QuPO6zNjtxltDC97gZnRBksT", "1k-UfLf9tWmkd_T6ZXrHBC9G_p-Pk121H"] },
+  { id: "g3", hinhThuc: "thue", phanKhu: "Glory Heights", toa: "GH6.22", tang: 4, loai: "2PN+", dienTich: 69, view: "Công viên pháo hoa", noiThat: "Full", gia: 15, datCoc: "2 tháng", anh: ["19LA9AFrcmUnxiGf1DNLZKfB2C-TUwW6Q", "1Oyg34V9lTEqtsRh4enFIAKrJ7NPZ0pSy", "1rhUhRtIrHSk0UooP5Tgzhgs2ufhGkqnG", "1cNdXpsbFRMvovGEO5tr-7IjhfFGk7xk9", "1itpiWIwA3diDVQ5oKw0_WxHDqddtbxNh"] },
+  { id: "g4", hinhThuc: "thue", phanKhu: "The Rainbow", toa: "S1.03", tang: 20, loai: "2PN+", dienTich: 69, huong: "Đông Nam", view: "Nội khu - hồ bơi", noiThat: "Gỗ cơ bản", gia: 7.5, datCoc: "2 tháng", anh: ["1kOLXPyeY2PhedC84pBMICRz_G6kkflHi", "13cKj-oIp3OIEfu591Dw4x_A_39EJzRNK", "142kwu5vo8LxgdRWY8w4V_rdJHbpmmMG4"] },
+  { id: "g5", hinhThuc: "thue", phanKhu: "The Origami", toa: "S8.03", tang: 16, loai: "2PN", dienTich: 59, huong: "Đông Bắc", view: "Ngoại khu", noiThat: "Nhà trống", gia: 9, datCoc: "2 tháng", moTa: "Nội thất gồm: trừ tv, giường. Có thể vào ở ngay", anh: ["1MPlujSh-PkB5T-jYfmrMvlRQAwq5tJLc", "1gGJAvShsMXP9IdqsFWk2KLMRN_mfzdV-", "1VMjHjDQ03mJK-v91PlQILna75BrEXQbV", "1BY7Mgogv6o7ELPT5D0MnXr-Zp0fmOVqc", "16uZMZ8-NfiuLGCtW5qKjTRgRmAkpHQjf"] },
+  { id: "g6", hinhThuc: "thue", phanKhu: "The Rainbow", toa: "S1.03", tang: 23, loai: "2PN+", noiThat: "Cơ bản", gia: 7, datCoc: "2 tháng", moTa: "Nội thất gồm: kệ bếp, bếp từ đơn, máy giặt, tủ lạnh, bàn ăn. Có thể vào ở ngay. Hợp đồng thuê 1 năm", anh: ["1FEYBmEwJnimWtpWiDva2BectAeEW4_9S", "1ekXY9f2nj4BtNZuqUS4nZitQHMePW_tO", "1j0QIWRDe-CYG0GNXl-DMHeYDzqA88Gp-", "1xyNQ0x8C6HqgsKnoW1M_VK6ecqSmcnxO", "1DpBTqgmX5kH8Yy99Tn_kqrMGu6-nYIld"] },
+  { id: "g7", hinhThuc: "thue", phanKhu: "The Rainbow", toa: "S5.03", tang: 17, loai: "2PN+", huong: "Tây Bắc", view: "Hồ bơi", noiThat: "Nhà trống", gia: 7.5, datCoc: "2 tháng", anh: ["1gjnopLgfL0i0ShlspEbpJQilzq3lVuMS", "1RThzLdp1OFj-j7eysPQVuU_Mgj9JJIW7", "1qLwhOhcKyrIg7OyTETOVkFyMM0DxvFbG", "1Pg5UsR1mj6jLY1LpZAvAZgMoTzfRdP_b", "13yLnVIuHuzJ6E8IdZYK8MXVVJEla3eLX"] },
+  { id: "g8", hinhThuc: "thue", phanKhu: "The Opus One", toa: "OS5.03", tang: 4, loai: "1PN+", dienTich: 54, huong: "Đông", view: "Công viên nội khu", noiThat: "Đầy đủ", gia: 11, datCoc: "2 tháng", anh: ["1_M95kzIZjHq-ue9t8TpzhMuTyDaVmLFI", "11buJc8SMy7hVuU-O1GsAI7dUOJw_oVlD", "1NfVtPqJXeKLNSwVYy7CiKspyB8smG3V_", "1VI9KlqceAwOHE-a_PKnxTQowyTiBBWPu", "1E43MObgdcavcZni_2pswOCX5pq9KJRh5"] },
+  { id: "g9", hinhThuc: "thue", phanKhu: "The Origami", toa: "S10.03", tang: 12, loai: "2PN", dienTich: 59, huong: "Đông Nam", noiThat: "Nhà trống", gia: 12, datCoc: "2 tháng", anh: ["1PWyhdSPCclboX0SuKojogc4vNL7uEo0y", "1q2AG2pSwvUgkkp4kiRvtHPNb-YnBVfut", "1YqViQ2Vmt3E7P17M_h8PhkWxpkXgjXgy"] },
+  { id: "g10", hinhThuc: "mua", phanKhu: "The Beverly Solari", toa: "BS10", tang: 18, loai: "1PN+", dienTich: 47, huong: "Đông Nam", noiThat: "Cơ bản (CĐT bàn giao)", gia: 2350, phapLy: "HĐMB", moTa: "Căn 1PN+ 47m² hướng Đông Nam, view nội khu tại The Beverly Solari. Giá bao thuế phí, xem nhà hẹn trước.", anh: ["1s56g8oC3_nowhUH0nYZsclZAYmRjb3p1", "1kO9JLmmWh2s23rbmlYQrM8QKI6QT5qbD", "19D2lz_Ck8iGti7VvjV3i_fXiNRAACQnn", "1_N3Th2DJnjuNW8-Odtm50D-wRzDN5DPH", "1IOiWkA6_107x0lvs36z2_SM9wEGADLV_", "1rQEY1ZstG1ncyQ5wq85RPjSS85sbwB78"] },
+  { id: "g11", hinhThuc: "mua", phanKhu: "The Origami", toa: "S6.06", tang: 13, loai: "3PN", dienTich: 81, huong: "Đông Nam", noiThat: "Nhà trống", gia: 3400, phapLy: "HĐMB", moTa: "Căn 3PN 81m² hướng Đông Nam, view ngoại khu tại The Origami. Nhà trống, giá bao thuế phí.", anh: ["1Orn2RrJAkuTcVID_4abAOxbtcl_dbcKG"] },
+  { id: "g12", hinhThuc: "mua", phanKhu: "The Origami", toa: "S7.02", tang: 29, loai: "3PN", dienTich: 81.2, huong: "Đông Bắc", noiThat: "Full (gỗ mới)", gia: 3950, phapLy: "Sổ hồng", moTa: "Căn 3PN 81,2m² hướng Đông Bắc, view nội khu, full nội thất gỗ mới tại The Origami. Đã có sổ, giá bao thuế phí bên bán.", anh: ["1AhDfup1Te6FZ85kPn37SVkQEK6gcjwtC", "1q0TY6nXyj4pfTMpL7eTZdr-yzQePAzYj", "1e84MUDTW1F5RWaGZbCAmFPEM81efGfqs", "1oMFrtBQWGrf5PDqFqDwNdNwt6c5YivT8", "1J_UdIlk-hZvAz002BHwD3h6lKuHsRmiB", "1Yy2GV9QvAlVXYZfC6fUUmmM5iv7wKJYq"] },
+  { id: "g13", hinhThuc: "mua", phanKhu: "The Rainbow", toa: "S5.03", tang: 32, loai: "1PN+", dienTich: 47, huong: "Đông Nam", noiThat: "Full", gia: 1990, phapLy: "Sổ hồng", moTa: "Căn 1PN+ 47m² hướng Đông Nam, view ngoại khu, full nội thất tại The Rainbow. Đã có sổ, giá bao thuế phí bên bán, còn thương lượng nhẹ.", anh: ["1pppExJ3BP2CBPU33o-i33lViQF13NqH3", "1xx0l79cv7QIJrVsz-Ve5MBWlzjBvY1lk", "1UcQQDhxYtkTz7_t7WHmITlaxrgdCp3VT"] },
+  { id: "g14", hinhThuc: "mua", phanKhu: "Lumière Boulevard", toa: "E2", tang: 5, loai: "2PN", dienTich: 74, huong: "Đông Nam", noiThat: "Cơ bản (bếp, giường, tủ, máy lạnh)", gia: 4300, phapLy: "Sổ hồng", moTa: "Căn 2PN 2WC 74m² hướng Đông Nam, view hồ bơi tại Lumière Boulevard. Đã có sổ, có sẵn bếp, giường, tủ, máy lạnh; xem nhà hẹn trước.", anh: ["1QHcpzy6na3MMcVuQGCWK3thEZNoTsoWR", "12HEt-tvKL1XNjZsubkXSHBBjHY8bxHaH", "1M-w9V1oxGn5pOxDRYG8SBwYBPRaEDZvi", "1CAQ70DmHEIZ8ugq19t1Cv7CI-0kU0Syw", "1R8qMPA0j4xPrDJDmXS76dCtw1oFDD0bp", "1P7PhU6wedm1KSTQAut10AhlmKLCPdL6T"] },
+  { id: "g15", hinhThuc: "thue", phanKhu: "The Rainbow", toa: "S5.03", tang: 27, loai: "Studio", dienTich: 27.5, huong: "Tây Bắc", noiThat: "Full", gia: 6.5, datCoc: "2 tháng", moTa: "Studio 27,5m² hướng Tây Bắc, view công viên cầu vồng, full nội thất tại The Rainbow. Nhận nhà từ 15/11.", anh: ["1Pz9PEfwVvndnA6rixr7lN46Kz2baRv3o", "1YVizwsm1SizKH9-vlqUhMqgz7I-Lt9PF", "1mn-3tFI3cW1kUiPnJzLVBpRdXGC1zOg1", "1BVrzAOrdvVQvMJJFO8c1QD-4wGwbCoLl", "1CxeqIxSRxn68EKdlw3ZiuqDMrq7d_C9U", "1aF_7FJA7dDuJyORTDHnya5NcUfK-SVr7"] },
+  { id: "g16", hinhThuc: "thue", phanKhu: "The Rainbow", toa: "S1.03", tang: 24, loai: "1PN+", dienTich: 47, huong: "Đông Nam", noiThat: "Full", gia: 7.5, datCoc: "2 tháng", moTa: "Căn 1PN+ 47m² hướng Đông Nam, view nội khu, full nội thất tại The Rainbow. Nhà trống, vào ở ngay.", anh: ["1BZOBVPHkMSI1VPUXeO2tOVLViSV5f5BT", "1LmNRFc1lYcyKl1JtDkIXnICrlN9zUFGG", "1WePOMv4ERKFVMOz8Fe65x56YUUqvNjv4", "1aYMKbvH-8qvBNdVyXxMHvNLszdY4KwcL"] },
+  { id: "g17", hinhThuc: "mua", phanKhu: "The Beverly Solari", toa: "BS9", tang: 8, loai: "2PN+", dienTich: 69.4, huong: "Đông Bắc", noiThat: "Full (gỗ liền tường)", gia: 3650, phapLy: "Sổ hồng", moTa: "Căn 2PN+ 69,4m² hướng Đông Bắc, view ngoại khu, full nội thất gỗ liền tường tại The Beverly Solari. Đã có sổ, giá bao thuế phí.", anh: ["1qxpO8XDh2bB74QntgXwBrwDD7Ddkbtcn", "1GquZ0XBK0YOt7zUJKErVe0DghCLv6MHR", "1E6ZNxEtxhEDIHunf3zAeXwcjT-SZgYZ0", "1gEv5t05LZDTn6ONNh66g7rcH1cQleTmy", "1N83b4DyOhyFuZBqBZQgxUuPZrTJ4qPyd", "14JP0UI_-hcJAL4ztN6JGvVsrcLi9Mdny"] },
+  { id: "g18", hinhThuc: "mua", phanKhu: "Lumière Boulevard", toa: "A", tang: 20, loai: "2PN", dienTich: 74, huong: "Đông Bắc", noiThat: "Nhà trống", gia: 3900, phapLy: "HĐMB", anh: ["17indX4vkpVR8g66hbm1oqngHeXJcPYw5", "1kSUA5u3zzHM5FuhwTD5XIPTY677So-VE", "1_QKxAapUrDkqSgCdS4vATslnC5blUw9S", "12OPa-QkbAdlLEs_lleEm568zrPQP2f73", "1qO6pmVgALIrFXC2gXDRvn-MlJeKJ7SKc"] },
+  { id: "g19", hinhThuc: "mua", phanKhu: "The Rainbow", toa: "S1.02", tang: 28, loai: "2PN", dienTich: 59, huong: "Tây Nam", noiThat: "Gỗ", gia: 2370, phapLy: "Đã có sổ", anh: ["1FaT3jn8uPPqeWaM92i1C2PVhjJcbFMWr", "1k7RBOkVHR_YLioeKOUDwogd2T7y3pdU5", "1rzM4gzoW31h9StZgKajsg36HR0iHxNnf", "1cvS6xGDalgKcsq8K5oEt-dE3ejO9dM0o", "1DqOLixhFsnqwL7QQ1T0cAhulB8ragBad", "1n_W3joIpfNPV48P8m89KAIHva90xvMRT", "11SbLz-VQKyzPG72bEG0_gHEgEUpzbUkM"] },
+  { id: "g20", hinhThuc: "mua", phanKhu: "The Beverly Solari", toa: "BS10", tang: 5, loai: "1PN+", huong: "Đông", noiThat: "Full (cao cấp)", gia: 3400, phapLy: "Sổ hồng", moTa: "Căn 1PN+ hướng Đông, full nội thất cao cấp tại The Beverly Solari. Đã có sổ, chủ không vay, giá bao thuế phí.", anh: ["13bnOf_JsPfL5LrWfmL3dSTq9uNFGT8yX", "15BQPc3HRffO22JAFSlT6WC6n3BFv7nsd", "10-8V71qAWkR3lFHNvjle3BG097jjhZub", "1hZ_lZLF7qExifS0Mdx8tzb6WkB4Uehi-", "1R8d91zh9gvyW5_YMsI0AfmQjMIE83GDF"] },
+  { id: "g21", hinhThuc: "mua", phanKhu: "Lumière Boulevard", toa: "D1", tang: 5, loai: "1PN+", noiThat: "Cơ bản (CĐT bàn giao, nhà mới)", gia: 3200, phapLy: "Sổ hồng", moTa: "Căn 1PN+ tại Lumière Boulevard, nội thất CĐT bàn giao, nhà còn mới. Đã có sổ, hỗ trợ khách vay ngân hàng.", anh: ["1zWI40H6Eqk6my1vGoQXoQHtPISHwYrFA"] },
+  { id: "g22", hinhThuc: "mua", phanKhu: "The Rainbow", toa: "S1.02", tang: 14, loai: "1PN+", dienTich: 47, huong: "Đông Nam", noiThat: "Cơ bản (bếp, rèm, sofa, bàn ăn, tivi)", gia: 2100, phapLy: "Sổ hồng", moTa: "Căn 1PN+ 47m² hướng Đông Nam, view nội khu tại The Rainbow. Sẵn sổ, chủ đang ở nên xem nhà dễ; giá còn thương lượng.", anh: [] },
+  { id: "g23", hinhThuc: "mua", phanKhu: "Glory Heights", toa: "GH2", tang: 5, loai: "2PN+", dienTich: 69.5, huong: "Đông Nam", noiThat: "Full (luxury)", gia: 4400, phapLy: "Sổ hồng", moTa: "Căn 2PN+ 69,5m² hướng Đông Nam, view hồ bơi, full nội thất luxury tại Glory Heights. Đã có sổ, giá bao thuế phí bên bán.", anh: ["1FYQQ8jCdZzwvW5pZtlcMGozMz4InY8yH", "1eIZow1zcTTvYztq09fSnzwYX6qfhuwwm", "1LluzVPIFQPI7wI4oTjTJvibTLawaAgQE", "1iKpyjCquzkvU4YiXZnKS0H9VkAsOOmna", "1iDDafFdvKakHRea3PEKNdXuG6iBIeK5T", "1XQyvqRNwYi9B4x_2KP_Lp4O9m32VlGbu"] },
+  { id: "g24", hinhThuc: "mua", phanKhu: "The Origami", toa: "S9.03", tang: 6, loai: "1PN+", dienTich: 47, huong: "Bắc", noiThat: "Cơ bản", gia: 2710, phapLy: "Sổ hồng", moTa: "Căn 1PN+ 47m² hướng Bắc, view ngoại khu đường Phước Thiện tại The Origami. Đã có sổ, không vay, giá bao thuế phí.", anh: ["1zZZVFPU1pyRcW3gDcam55ex4bUjC8nlp", "1RqLVJGoCW0yoj2leVOnSJGXliCaPF6GI", "1QgGArJAha656gYoQJZAMShvsvi7MtLzL", "1syCtZMrLftEAjHC_upjwZs-rJmzRU0cc", "19kY1urTSApbFEYMfyZDlU_om4QrNORlp", "1oKkXWSJLm2jKjD9khgw_gR_UxgkY8xDp"] },
+  { id: "g25", hinhThuc: "mua", phanKhu: "Lumière Boulevard", toa: "D1", tang: 5, loai: "1PN+", noiThat: "Cơ bản", gia: 3200, phapLy: "Sổ hồng", moTa: "Căn 1PN+ Lumière Boulevard nội thất bàn giao CĐT, nhà còn mới, đã có sổ; chủ hỗ trợ khách vay ngân hàng.", anh: ["1tL_KlBP8gOOL2k8umgRtADWbIQsWixpm"] },
+  { id: "g26", hinhThuc: "mua", phanKhu: "The Origami", toa: "S7.05", tang: 12, loai: "3PN", dienTich: 91, huong: "Đông Nam", noiThat: "Full", gia: 5200, phapLy: "Sổ hồng", moTa: "Căn 3PN 91m² view nội khu, full nội thất, đã có sổ, nhà trống xem dễ, giá bao thuế phí.", anh: ["1iDHoXEVg6zeIqdMu7heWXmw0hNymHR62", "10eD12n4YFH1UrHt3aPDvrCzsj2GHW6z1", "1f4s7CmA7ZS4SlOnPzfNBGgTwHJIB0wqm", "1xxYLm9ncTt2uBHmYwhid6RyAVyXP4aR1", "1CCnLNi3Wz-asCEv3f-igGzjSiSDY9Roq"] },
+  { id: "g27", hinhThuc: "mua", phanKhu: "The Beverly Solari", toa: "BS10", tang: 3, loai: "2PN", dienTich: 59, huong: "Đông Nam", noiThat: "Full", gia: 3300, phapLy: "HĐMB", moTa: "Căn 2PN 2WC 59m² full nội thất, HĐMB, giá bao thuế phí.", anh: ["1KruCZktgRjV56KoBraTDmaEpB6qaxgpO", "1YDyOHG2KZid25Kv0IRdkJsDj17ykbtfZ", "1OtO0OLYpGNiRBzakkJITRHF4ppRF49_p", "17MWK46RCMCAiL3AeZW-se8c0MT-PnUB0", "1itsu1j-HO3wLq-H6JDT1XR3RB2RS1DC1", "1J68oP12RfA3Y2eV93AUhsvmcdJJ5i_Ya"] },
+  { id: "g28", hinhThuc: "mua", phanKhu: "Masteri Centre Point", toa: "MCP D", tang: 10, loai: "1PN+", dienTich: 51, huong: "Tây Nam", noiThat: "Cơ bản", gia: 2950, phapLy: "Sổ hồng", moTa: "Căn 1PN+ (layout 2PN 1WC) 51m² Masteri Centre Point view sân thể thao, bếp và máy lạnh CĐT, đã có sổ, có slot ô tô.", anh: ["1JK3nDZKdp7yOs-fuWxjsfl5OP2a9HvMC", "1cVlOiMDeKefB8Al6bEAzMbcbQ7g5gkF2", "1TKycef1EL4CFBPm62JN0A7meCo-ykYGy", "1CYyXaovoIu7vzayOJ0MRmduFwDc-9Qhn", "16IMNCkC2xB2OfPC7vbgSAzh5RnIJ815H", "1hwdoMN5JjfEjj0CEfAGxZfxCBeJIAyyf"] },
+  { id: "g29", hinhThuc: "mua", phanKhu: "The Rainbow", toa: "S3.05", tang: 9, loai: "2PN", dienTich: 59.1, huong: "Tây Bắc", noiThat: "Cơ bản", gia: 2450, phapLy: "Sổ hồng", moTa: "Căn 2PN 1WC 59,1m² view nội khu hồ bơi, nội thất bếp rèm, sổ sẵn, đang cho thuê, giá bao thuế phí.", anh: ["1-JkHzn7bz4OFykaKGLnc1fMBOky1g4ed", "1kJyujG9xdsZpIrX1rIIobu0Q1VuFEvIs", "11KqaCJ0ohzNhC0oehutrXBamLmve3B85", "1LqEnzLpCu0j_ka6MKRKz-ev7PlMtO5Uz", "1pzPK2GKjWKAbjfeY8zRZ49zzUoHfmD5i", "176qVBS5YpParXukauoao3we8q876fdQN"] },
+  { id: "g30", hinhThuc: "mua", phanKhu: "The Origami", toa: "S6.05", tang: 22, loai: "2PN+", dienTich: 69, huong: "Tây Nam", gia: 3170, phapLy: "Sổ hồng", moTa: "Căn 2PN+ 69m² đã có sổ, có hỗ trợ khách mua vay, đang cho thuê.", anh: ["1XKz_2QrHn7IO_XUBVUxQJKWjRVgzzxEl", "1FdJ0pUHDpIGqCRC1XE6M7LqvQu7AegSw", "13pKFtW960q7pRqYrRWY6KaKa6kEb1Kcj", "1OCcEZMwB6bJAOI1g76QQb9b5w_3IryLG", "1mhzPBTnaKqtmtg09jh_Y7MMKmuyaT0Pd", "17WnAnXYc6WcySe0jdc1hrLD-Ow3X0pcL"] },
+  { id: "g31", hinhThuc: "mua", phanKhu: "The Beverly Solari", toa: "BS9", tang: 8, loai: "2PN", dienTich: 61, huong: "Tây Nam", noiThat: "Cơ bản", gia: 2850, phapLy: "HĐMB", moTa: "Căn 2PN 2WC 61m² nội thất CĐT, HĐMB không vay, có bán cho khách vay.", anh: ["1u3OGDon83iz0eu5eNQWlqdOUNOXAYrUK", "1o4--1OLCXLDQR9PGVBfzGl4LS1pMR0rf", "1Ai_HNEDu3NOEzDpcjKPL2xeUmj0cZc-3", "1ztuALnt_f8kjnTDuLHOYExWQdEDsFOyb", "1cy9c3DxoZv1TfiKmkPUqVZ4gRlC3t18m", "14AlEDosxT6Ubhyz-1blrUMZdiYpagUHH"] },
+  { id: "g32", hinhThuc: "mua", phanKhu: "The Origami", toa: "S10.05", tang: 14, loai: "2PN+", dienTich: 69, huong: "Đông Bắc", noiThat: "Nhà trống", gia: 3150, phapLy: "Sổ hồng", moTa: "Căn 2PN+ 69m² view ngoại khu, sổ hồng không vay, đang cho thuê, giá bao thuế phí.", anh: ["1ATvJyj4M-_BKIzGz0wNdnfehEllr5Al1", "1DIXzrgv9ev3J2LQtHOdW7P2Fp37Axn0J", "1-zAnsvnHi30tGiZa1-ghFVP_FwInA6cL", "1HrULxVqi2u8CF7bc1ZalWgJ5FuMVM3zx", "1s7ewrdJgOiGjB5HHd8EE6i9DfxnWij8b", "1LowpOD9q15A6QgNa6ZusiSJ5w4Aj_HkU"] },
+  { id: "g33", hinhThuc: "mua", phanKhu: "The Rainbow", toa: "S1.05", tang: 3, loai: "Studio", dienTich: 30, huong: "Tây Bắc", noiThat: "Full", gia: 1480, phapLy: "Sổ hồng", moTa: "Studio 30m² view ngoại khu, full nội thất, đã có sổ.", anh: ["1C9ZZTR3tjw1fJqAiDx3NMycFGDZI3PWi", "19P_5g5QOoL-rfBscW81qOrWVsF-qOlXj", "1eeQeUg8YgsLM6kag1gyMxqNXh6iG9zS_", "1Xt-Y4srY3eBUC97Dl9M_-UoyM1NnUH9t", "1MHJkQSLGa1dr86EA0-7TLAqpniKHOSNc", "1pQiFMsiCZcJ7ItvMhYPDU-mCjrCPKkos"] },
+  { id: "g34", hinhThuc: "mua", phanKhu: "The Origami", toa: "S6.02", tang: 5, loai: "2PN", dienTich: 59, huong: "Đông Nam", noiThat: "Nhà trống", gia: 2700, phapLy: "Sổ hồng", moTa: "Căn 2PN 2WC 59m² view nội khu, đã có sổ, đang cho thuê, giá bao thuế phí.", anh: ["1NcIzEAqMLvnzDZ7Ax6jFadyom3tMYngn", "1XpknMa3jN905pQTPwRElK9xTc6Z3oFcK", "1Fq84SdPLDyX_-YsswlrecOrIVrw3MOXr", "15314LOwBWUFVGFshViGsQDULUSMQdqJ-", "1pNf5W6lWPh0g_RU6pFJ3TLfswf5EyyPs"] },
+  { id: "g35", hinhThuc: "mua", phanKhu: "The Rainbow", toa: "S3.05", tang: 26, loai: "2PN", dienTich: 67, huong: "Đông Nam", noiThat: "Cơ bản", gia: 2750, phapLy: "Sổ hồng", moTa: "Căn 2PN 2WC 67m² view sông Tắc, nội thất cơ bản, đã có sổ, không vay, giá bao thuế phí.", anh: ["1J_R3-qeN_D1SVhVYX7xxSSD_oZRdCy0M", "1YpbffT_TCSl4n8OxSAgq-TaNyCAJp06z", "13IRgOna3_gqkuc3k8jSbWFVU7cM1lYjv", "1eGZhIP1jIpWvGu9xG7cJtDDaT4DW1Nmv", "12XUe1MnyIZwrg6UWOasFofw_QJqxCOR2", "1HJhpZUyJNFOwRTLoBT7X4iEMAzDZUBZ-"] },
+  { id: "g36", hinhThuc: "mua", phanKhu: "The Origami", toa: "S9.02", tang: 4, loai: "3PN", dienTich: 82.3, huong: "Tây Bắc", noiThat: "Nhà trống", gia: 3350, phapLy: "HĐMB", moTa: "Căn 3PN 82,3m² view ngoại khu, nhà trống, HĐMB, giá bao thuế phí.", anh: ["1_9ovjpt0pVhNfLcPoshYwVUgZ1SmINHI", "1aaNlhtPqIBBRg27JZ7cBJAJ0kPNAuTwf", "18BR_IMu6Jz0_SaptTfEWnaqvSuZYZ4zD", "1T_yL0KYPehjtm_evskP1P_b6dMVP0khD"] },
+  { id: "g37", hinhThuc: "mua", phanKhu: "The Beverly", toa: "BE7", tang: 5, loai: "2PN", dienTich: 79, huong: "Đông", noiThat: "Cơ bản", gia: 4600, phapLy: "HĐMB", moTa: "Căn 2PN 2WC 79m² view sông Đồng Nai, nhà trống bàn giao CĐT, HĐMB, hỗ trợ người mua vay, giá bao thuế phí.", anh: ["1ChhUU9Eo105O4Unz7jkaENIU5_db7zp3", "1FyApudfzlUT5ii7kpeYmvD-11B-_s85W", "104BYiDxtiJ30Vq4DIKJtdHWDWj-V663g", "1k4RLdzYnYk5Fn53j-PvoOwVm8_zuoWrm", "18RCn-HyGYH0-ufZNfHwgIkL3_aGVOwy6"] },
+  { id: "g38", hinhThuc: "mua", phanKhu: "Lumière Boulevard", toa: "A", tang: 1, loai: "2PN", dienTich: 70, huong: "Đông Nam", noiThat: "Nhà trống", gia: 3699, phapLy: "HĐMB", moTa: "Căn 2PN 70m² Lumière Boulevard view nội khu, nhà mới 100% chưa nhận nhà, HĐMB, hỗ trợ vay 80%.", anh: ["1Kk2OTeIN2Sy2IBO7AERRpG3u_RQhdXOj", "1vPBmzEouizZ9Ar_5x0s7WhipZk4QNHiz", "1ftiSqOuiys1iIBcALWzH8BDwQfCjtMy9", "1s5id5eBcSUwiLhxkpHhqllBgZE8-L_1G", "11M1eDrwYqwyjudonRAgqEDJFNE3z5VVt"] },
+  { id: "g39", hinhThuc: "mua", phanKhu: "The Origami", toa: "S6.06", tang: 27, loai: "1PN+", dienTich: 46.3, huong: "Đông Nam", noiThat: "Cơ bản", gia: 2200, phapLy: "Sổ hồng", moTa: "Căn 1PN+ 46,3m² view Vành đai 3, nội thất cơ bản, sổ sẵn không vay, đang cho thuê, giá bao thuế phí.", anh: ["1m6fKVeN14FC0FCtTVlZt2VXStZOiPm2S", "1mBkoEFvvj4YUthUPHQ_BG9owVPuNr2Sb"] },
+  { id: "g40", hinhThuc: "mua", phanKhu: "Masteri Centre Point", toa: "MCP D", tang: 12, loai: "2PN", noiThat: "Cơ bản", gia: 4900, phapLy: "Sổ hồng", moTa: "Căn 2PN 2WC Masteri Centre Point nội thất CĐT, đã có sổ, không vay, đang cho thuê.", anh: ["1dDpBRlYjslZRZgOzS_e-CSu0xDBUEQaV", "185L1W39NZ913QEgRXYgF8oKHgHP4oOJd", "1544_fTfQNq2t-5L0BBOq54u0PD0JF--m", "1Ho7qhY2fhA_IkZMOKdzx8QA5xB3GytQi", "1hQP0MsiH9xZMB4aFz5-HJFu3TCD-h8vF", "1FY2PJl58bMISDjMaHMo3s_BC70uf-hAY"] },
+  { id: "g41", hinhThuc: "mua", phanKhu: "The Origami", toa: "S6.06", tang: 23, loai: "1PN+", dienTich: 47, huong: "Tây Bắc", noiThat: "Cơ bản", gia: 2300, phapLy: "HĐMB", moTa: "Căn 1PN+ 47m² view hồ bơi, hồ cá koi, vườn Nhật; nhà mới nội thất CĐT, HĐMB không vay, giá bao thuế phí.", anh: ["1krIOKaPM5H8cPVXAGPQyAzgiUFT-WJw5", "1Rg8yl_M_F9LC0cyDOoarqWfBclYDn-aP", "1VKvvQyx96XLRp35dcZNGzUioI0Tq2QC1"] },
+  { id: "g42", hinhThuc: "mua", phanKhu: "The Origami", toa: "S9.01", tang: 2, loai: "1PN+", dienTich: 47, huong: "Đông Bắc", gia: 2150, phapLy: "HĐMB", moTa: "Căn 1PN+ 47m² view nội khu, HĐMB, đang cho thuê.", anh: ["1omhPu43NN0M6e_G-FXUbuB6ZQykkOB5L", "1G6ZznBY2wThcOV2g2ihbLTnavNpoMZy7", "1yzXY1GmcaDEwWp7TTOvbZaVKdVLZNCpN", "1I661ARNXenE6_WuZb96IZmEVt8on-VAJ", "1c-f-cF4HeAZ7yQjZ_oVXzy1D5yKaICdX"] },
+  { id: "g43", hinhThuc: "thue", phanKhu: "Lumière Boulevard", toa: "E1", tang: 23, loai: "1PN+", dienTich: 53.94, huong: "Đông Nam", noiThat: "Cơ bản", gia: 9, datCoc: "2 tháng", moTa: "Căn 1PN+ 53,94m² Lumière Boulevard view nội khu Bikini, có bếp, rèm, giường, tủ quần áo; giá còn thương lượng, miễn phí quản lý đến hết 2026.", anh: ["1p6qtERM-WTKHrJ2dvfArRHu2k6vQvIIR", "1PnAZFqBShTxu0W9LbQU0xmKuRka8Dh_w", "1BGtUOJsHKW9mDelhOIInpQwR07Yh9jFv", "1FbSfSnzg87ZXQ_a-nwaq2wLYueitCK7Y", "1ovllalCiZiq2ClOQ8xj1mgTInhQlic-8", "1IKZCCB1s_v-35QAWR5iszRyszQmdFjES"] },
+  { id: "g44", hinhThuc: "thue", phanKhu: "The Origami", toa: "S10.01", tang: 10, loai: "Studio", dienTich: 33.6, huong: "Đông Bắc", noiThat: "Cơ bản", gia: 6, datCoc: "2 tháng", moTa: "Studio 33,6m² view nội khu, có bếp, rèm, giường, tủ đồ; nhà trống ở ngay.", anh: ["15EPHT1RMp8KYtGbBV-Mh7FqJR7R2xH_3"] },
+  { id: "g45", hinhThuc: "thue", phanKhu: "The Origami", toa: "S8.03", tang: 9, loai: "Studio", dienTich: 31, huong: "Đông Bắc", noiThat: "Full", gia: 5.8, datCoc: "2 tháng", moTa: "Studio 31m² view nội khu, full nội thất, có thể ở ngay.", anh: ["17RG4-5ukQsS-1tfUREC-UMyGETWFdyV9", "1H-kQ5lNwOYN45am8dOU1tRY6rfZKJ_gN", "1jewNgV7jvPsg5MX2L8VFNQvaeNgPMG66"] },
+  { id: "g46", hinhThuc: "mua", phanKhu: "The Rainbow", toa: "S3.03", tang: 10, loai: "Studio", dienTich: 27.9, huong: "Tây Bắc", noiThat: "Full", gia: 1570, phapLy: "Sổ hồng", moTa: "Studio 27,9m² view nội khu, full nội thất, đã có sổ, xem nhà dễ, giá bao thuế phí.", anh: ["16fXoExx5ATV0qJJmwrr2ElOUbS5-e_IK", "1SFPEJTXtcE0smk2JNrnVeHnyLOBn0JFm", "1ZftyXa-F_9vjR4HeD_ImSEXlTd1SRxSU", "116tNLl_YeEJxAnADTY8l_y69W_430t09"] },
+  { id: "g47", hinhThuc: "mua", phanKhu: "The Origami", toa: "S7.02", tang: 29, loai: "2PN", dienTich: 67, huong: "Tây Bắc", noiThat: "Full", gia: 2800, phapLy: "Sổ hồng", moTa: "Căn 2PN 2WC 67m² tòa S7.02 The Origami, hướng Tây Bắc, view thoáng, full nội thất, đã có sổ. Giá 2,8 tỷ bao thuế phí bên bán, có thương lượng.", anh: ["1S-xUTZAthAoQZvHsMlUffYpQB3NoLU3-", "1sn0kUzVQwK36pv7PJ8JwRxINfguivgTK", "14bmBEdVcdL1zStpEQaUee1Ly-v1NS2NA", "1xExxik4orM-NG5007PlLOd3uNTn2e0y9", "1Ll0Bj04-xaebbh1kATrW77tashFMiUre", "1ekEP0sU4detFhUWI1RSfTKFwPWjYUHKp"] },
+  { id: "g48", hinhThuc: "mua", phanKhu: "The Beverly Solari", toa: "BS16", tang: 9, loai: "2PN", dienTich: 59, huong: "Bắc", noiThat: "Cơ bản (bếp, rèm, giường, tủ)", gia: 3000, phapLy: "HĐMB", moTa: "Căn 2PN 2WC 59m² tòa BS16 The Beverly Solari, hướng Bắc, view Phước Thiện và sông Đồng Nai, có bếp, rèm, giường tủ. Giá 3 tỷ bao thuế phí.", anh: ["1UFk-TAAWuqtYa5DcGRYc5QOePuKwyBDe", "1KDSuXjVQHRuGxDf7pqca7kHD91ab_pB6", "1725y_wYCZLNvGP7b9x_rp_zJhplr4SXZ", "1d600MPWcrRpgRsHDaovbLVbvZdCUNwsc"] },
+  { id: "g50", hinhThuc: "mua", phanKhu: "The Origami", toa: "S8.01", tang: 12, loai: "2PN", dienTich: 61.4, huong: "Đông Bắc", noiThat: "Nhà trống", gia: 3100, phapLy: "Sổ hồng", moTa: "Căn 2PN 2WC 61,4m² tòa S8.01 The Origami, hướng Đông Bắc, view nội khu, nhà trống, sổ sẵn, không vay. Chủ vừa giảm giá còn 3,1 tỷ.", anh: [] },
+  { id: "g51", hinhThuc: "mua", phanKhu: "The Rainbow", toa: "S2.03", tang: 7, loai: "2PN", dienTich: 59, huong: "Đông Bắc", noiThat: "Như hình", gia: 2500, phapLy: "Sổ hồng", moTa: "Căn 2PN 1WC 59m² tòa S2.03 The Rainbow, hướng Đông Bắc, view hồ bơi nội khu, đã có sổ. Giá 2,5 tỷ, thuế phí mỗi bên tự chịu, có thương lượng.", anh: ["1kR7Xlv1DvM_JlXkxVrfwPoMRnw-Ut3qw", "1Q9tc_XS_J48qBMGIZDKYL5aV8JqhDctA", "1EZwf8aNHLzobMjLr4LJuq9LH1CyXMjTN", "1wkSRNcQp46C5vw4dAzkzNqJ99sPYiG8X", "1XlKx58AXYkwWjWlgEs3okEspB-pxj92_", "1-Am_AY57b_wd7ljSLGh_pzRBEYhBEmNH"] },
+  { id: "g52", hinhThuc: "mua", phanKhu: "Glory Heights", toa: "GH3", tang: 26, loai: "2PN", dienTich: 59, huong: "Đông Nam", noiThat: "Full", gia: 3500, phapLy: "HĐMB", moTa: "Căn 2PN 2WC 59m² tòa GH3 Glory Heights, hướng Đông Nam, view nội khu và quảng trường Đại Bàng, full nội thất như hình. Giá 3,5 tỷ (thuế theo quy định), còn thương lượng.", anh: ["1TSmwN9W3XqdA9WtMSDWmMoFd9AXkF03A", "19C5-uJaXy2O-5Xp_ZrVK-duoM79BEx2r", "1yBzppHBGDTVB1BA93LBLbmyJl6lTO-wZ", "1n-rFOBydwqX5Yc__1fEtB5zynPQXE4T_", "1lvXueXabBjKkDMa5hMTYZiDllPlRETsf", "1PILHJIskb8q7_iOIEbL7V4aK_wQt3Umx"] },
+  { id: "g53", hinhThuc: "mua", phanKhu: "Glory Heights", toa: "GH5", tang: 21, loai: "2PN", dienTich: 54.2, huong: "Tây Nam", noiThat: "Full", gia: 3350, phapLy: "Sổ hồng", moTa: "Căn 2PN 2WC 54,2m² tòa GH5 Glory Heights, hướng Tây Nam, view nội khu, quảng trường Đại Bàng, Vincom và công viên 36ha, full nội thất như hình, đã có sổ.", anh: ["1HOXgRGPOM9OhnqUJkf8fyhk57PVQEoV7", "1lCPi2pyqgZFNL0P1QeLnx4_iXmUSn0Jx", "1e0y9soAuJ7uCyC_MulNrip7W9_xmzUEi"] },
+  { id: "g54", hinhThuc: "mua", phanKhu: "The Origami", toa: "S8.02", tang: 3, loai: "2PN+", dienTich: 69, huong: "Đông Nam", noiThat: "Cơ bản (bếp, rèm)", gia: 3300, phapLy: "Sổ hồng", moTa: "Căn 2PN+ 69m² tòa S8.02 The Origami, hướng Đông Nam, view nội khu, có bếp và rèm, đã có sổ.", anh: ["1ludIGb9LGVbPddiOzwFNOozxE90rbBko", "1PCKuiu4XCCi2L29Zzp1hvs8Zf6aMJmni", "1hX8Dabb6t4dESRmu8SKYusjKYA6xsis2", "1mnPwor1J7iL00ICR62joayEpej7z80hh", "1VQ7LlTUHJbEiBvA-T0MtmgerkKJyyV7u", "1U7OqIWQ66guUa1AKTEq8yXPT5u7ckNYm"] },
+  { id: "g55", hinhThuc: "mua", phanKhu: "Lumière Boulevard", toa: "D1", tang: 11, loai: "2PN", dienTich: 67.6, huong: "Đông Bắc", noiThat: "Cơ bản (rèm)", gia: 3800, phapLy: "Sổ hồng", moTa: "Căn 2PN 2WC 67,6m² tòa D1 (Daisy) Lumière Boulevard, hướng Đông Bắc, view nội khu Bikini, có rèm, đã có sổ. Giá 3,8 tỷ bao thuế phí.", anh: ["1BTbBR4GwFsJAg-3ZSoEVjRYMXSQb-9Tk", "1tQWYSOEokWVD8z3fwA5N9JUCJ031M5w0", "1JLXBZv7N0KP4w8wxi8fWv7sclRpR4oD3", "1mdcjezB3qCNyJChznmg7w1M2XOFIrOZb", "1nqe5E8g-veT_d2qZ2S9xJw5k-aj3UCMk", "1Wd9oGLiFYRZHuZZAGYCkGstDVzbaa-dg"] },
+  { id: "g56", hinhThuc: "mua", phanKhu: "The Origami", toa: "S8.01", tang: 12, loai: "2PN", dienTich: 61.4, huong: "Đông Bắc", noiThat: "Nhà trống", gia: 3100, phapLy: "Sổ hồng", moTa: "Căn 2PN 2WC 61,4m² tòa S8.01 The Origami, hướng Đông Bắc, view nội khu, nhà trống, sổ sẵn, không vay. Chủ vừa giảm giá còn 3,1 tỷ.", anh: [] },
+  { id: "g57", hinhThuc: "mua", phanKhu: "The Beverly Solari", toa: "BS15.34", tang: 6, loai: "1PN+", dienTich: 47, huong: "Đông Bắc", noiThat: "Đầy đủ", gia: 2300, giaTot: true, moTa: "View siêu thoáng mát. Vay: chủ không vay", anh: ["1bUAr8UFIKwEe1BKmiuNJFeziUkC2WOdh", "14Dh-EHx760l6pJYedZJgMVjICs32w4l2", "19GPPcaLjEm5U-ENgXogrYc5nsfNKBFUc", "1-SfCC0tSOO58qaI2q1NspILC0zyU3R2W", "1UEK2pVSvlNWwxd-vzSdk_ZS7JOCRf-cL", "1CoVjOptkX57-dsLQ8con_qnL5ro4rH4f", "1qj8XwM2WMijVpzNpVjssNLzk16VRkQ2b", "1ixIsx1I4bPbs0aFciJ5MG50qNrn-GKl8", "1hQ1wa5IUMTk_Eahx9ORk9irY1wti6D6I"] },
+  { id: "g58", hinhThuc: "mua", phanKhu: "The Origami", toa: "S6.02", tang: 3, loai: "2PN", dienTich: 59, huong: "Tây Bắc", noiThat: "Kệ bếp, rèm", gia: 2700, phapLy: "HĐMB", moTa: "Căn 2PN 2WC 59m² tại The Origami, hướng Tây Bắc, view mặt sảnh, nhà đang trống, có kệ bếp và rèm. Giá 2,7 tỷ (bên bán chịu thuế phí và phí ra sổ).", anh: ["1_LQAYOLjRuAySR2ToTfSqHgB8QZoS0Ai", "1C5xO0sUe6WUqrfDV6o4dQgWbSL-r0K1r", "1EiGV96L6P4i7c-S44vCbGQAWMSsdcd9O", "1hA1KARKWsrUprVvjh6m4k78e_psxCsSW", "1HVuT8TSvem9KcR9VLTKoRKJ3a-KSHPwJ", "1wfGYetYOYdZMl3Ai3ALk-AUSE5v13sWY"] },
+  { id: "g59", hinhThuc: "mua", phanKhu: "The Beverly Solari", toa: "BS15", tang: 23, loai: "2PN", dienTich: 59, huong: "Đông Bắc", noiThat: "Full", gia: 3050, phapLy: "HĐMB", moTa: "Căn 2PN 2WC 59m² tại The Beverly Solari, hướng Đông Bắc, view sông, full nội thất. Giá 3,05 tỷ.", anh: ["1X4YI_OaH6_FML9CCiuqc1gOtbQGn74W7", "1ckGEbHocRO9yeDlqdoeh9w4j4jUnb2SI", "1O83-xmidntVpvYrpO_4LQOhfiirwxzMN", "1QVq5szmH-NlIuzs8aV-1I7r7uHfYRi8u", "1e6v8TFdn22zlt821StW8WOXtgxL7IYZF", "1m8qXAPagG6IU6xrqE5zQgpFkPv6U0Cma"] },
+  { id: "g60", hinhThuc: "thue", phanKhu: "The Rainbow", toa: "S1.01", tang: 15, loai: "2PN", dienTich: 59, huong: "Tây Bắc", noiThat: "Full", gia: 8, datCoc: "2 tháng", moTa: "Căn 2PN 1WC 59m² tại The Rainbow, hướng Tây Bắc, view nội khu – hồ bơi, full nội thất. Giá thuê 8 triệu/tháng.", anh: ["1Grmf2oTF5qzWINjg_o67Lgjsql4oCva8", "19YsnjE3tzzagP5AyH9hX9Ydu5n6ORmUy", "10meusUKWUejBvuquSd3vrpUdgEVAnxGy"] },
+  { id: "g61", hinhThuc: "mua", phanKhu: "Masteri Centre Point", toa: "E2", tang: 36, loai: "2PN", dienTich: 72, huong: "Tây Bắc", noiThat: "Đầy đủ", gia: 4300, phapLy: "HĐMB", moTa: "Căn 2PN 72m² tại Masteri Centre Point (tòa E2, tầng 36). Nội thất đầy đủ, hướng Tây Bắc, loại căn 2PN, diện tích 72M22, ban công Tây Bắc, giá bán 4.3T Tỷ BTP, nội thất full nội thất, hàng vừa mua nóng hổi từ cdt nay bán cắt lỗ, bán luôn 4.3 T BTP TL mạnh cho khách thiện chí, vốn 30% 1.4T chiếc khấu khủng 430tr triệu trừ luôn vào vốn, thanh toán 970 triệu, => không gốc lãi 3 năm, nguồn Khắc Như. Pháp lý: HĐMB. Liên hệ để xem căn và nhận tư vấn chi tiết.", anh: ["1YYech8-yC_gaAX-6WKAQ24lHNynzGjcv", "1HpKBjfbMBaQLJb9d9c5TFdHpkZ4oVcSq", "1dMjVonSjhHeU6Et0sbVlVFSyUMHZUQcg", "1isBSBDWUUMkisFo0iB3kMmRvrN1aZvt6", "1jmQ01Z8YekOVIpQDtTc4tyrc56MngVxe"] },
+  { id: "g62", hinhThuc: "mua", phanKhu: "The Rainbow", toa: "S2.02", tang: 7, loai: "3PN", dienTich: 81, huong: "Tây Bắc", noiThat: "Bếp, rèm", gia: 3200, phapLy: "Sổ hồng", moTa: "Căn 3PN 81m² The Rainbow, view thoáng ra công viên và hồ bơi, có bếp và rèm, sổ hồng sẵn, giá bao thuế phí. Đang có hợp đồng thuê đến 01/2027.", anh: ["1xc95Z8pQykjN-UZODPQ7BtY1lEBn1Vq4", "1DI8rRNM9j-pmMLgMAW_ouJhegvT1WmOi", "1_-KE3f9tFWKVWb7nYF_cfnV-guHT7JmW", "1_FSPSjjdecg9ehFfuohqaIMJXTtRnceM", "1HaD4xzbbUYLF-JsnlqL8cHO4nmBTe45Q", "1ZdU78WnxhZT4Y4-m_3mylO5ZcX-God9z"] },
+  { id: "g63", hinhThuc: "mua", phanKhu: "Masteri Centre Point", toa: "E2", tang: 36, loai: "2PN", dienTich: 72, huong: "Tây Bắc", noiThat: "Full", gia: 4300, phapLy: "HĐMB", moTa: "Căn 2PN 72m² Masteri Centre Point tầng cao, full nội thất, giá đã gồm thuế phí; có thể chuyển gói vay hỗ trợ lãi suất.", anh: ["1I1l1y7ADRs91gawAO8tE86bhgzSclbJO", "1G9S3_OnS5huwHNe8jiuaJ6jgPwWI-xyr", "1Y8K21i0ZPnwe-2-seQSA5DXCVkehU-jn", "1_d-332AJXpVQrKCHhzpgkuuD1jAxd5bH", "1sg3bLycapN1XoqKr4Xw6dg7zhIUU5iN7"] },
+  { id: "g64", hinhThuc: "mua", phanKhu: "Glory Heights", toa: "GH1", tang: 16, loai: "1PN", dienTich: 47, huong: "Tây Bắc", noiThat: "Full", gia: 2700, phapLy: "HĐMB", moTa: "Căn 1PN 47m² Glory Heights, view hồ bơi nội khu, full nội thất, giá đã gồm 5% ra sổ.", anh: ["1BwU_JDwdGrcbeXIU45h0RLl-tB1U5s8a", "1aJMIiL72BR61fSEbm1trew10dGs-GJ3w", "1iJEsmGlEG14IZwNqgX0Dq-APc4O0SsfV", "1H9iB-TofpxywDgg6HNnEmO6VA4m3cMcT", "1j2mDXEgJ1ab4hi-xWJqHxkqsMiwcRwwf", "18L6XGArE-uI-xONb1cZsQvIWDLxHqLla"] },
+  { id: "g65", hinhThuc: "mua", phanKhu: "Lumière Boulevard", toa: "B", tang: 11, loai: "2PN", dienTich: 74, huong: "Tây Nam", noiThat: "Full", gia: 4200, phapLy: "Sổ hồng", moTa: "Căn 2PN 2WC 74m² Lumière Boulevard, view hồ bơi rất đẹp, đầy đủ nội thất như hình, sổ hồng sẵn; thuế phí mỗi bên tự chịu.", anh: ["1JJMqm03EVeLHmxI5oHcfGZt5K4fLk0gf", "1Orr0se-UEqCI3jiSnp-v-YWmgLHXT5EQ", "1iAeBaet7PAfoF8wOwJtoDLM0jsoHvX4j", "13hbrOVMZs0wsL5K6kBJbV9Dbx72ZvZyN", "1RA7Z4S9zmcYPa5AICnKRmmIFArXv-vfN", "1uTyIdtcQWzDD5Dz2fditoxUSPhpD57dE"] },
+  { id: "g66", hinhThuc: "mua", phanKhu: "The Beverly", toa: "BE5", tang: 27, loai: "Studio", dienTich: 32.7, huong: "Đông Bắc", noiThat: "Full", gia: 2100, phapLy: "HĐMB", moTa: "Studio 32,7m² full nội thất, view nội khu, nhà đang để trống xem dễ. Giá bao thuế phí.", anh: ["1OVw0aVvF1S9u_sCizwiPXQKtjJNALLoJ", "1_Tqi6_nHoHOvOdsfrgmB6Sy4hXqKPAlW", "1RycntCH7fn4P86eQ-KNfCjBhzW-DiHi_", "1NqdREr-NNmCqUO-_eNyxr_VBFnV20xn-", "1QGUt8uL6ZsTK1anhs1rgn2fLfy7a04w_", "1o7LEbfo3NUvql8P9wRC9lY47KcvQ-Pkw"] },
+  { id: "g67", hinhThuc: "mua", phanKhu: "The Beverly", toa: "BE6", tang: 31, loai: "Studio", dienTich: 32.7, huong: "Đông Nam", noiThat: "Nhà trống", gia: 2190, phapLy: "HĐMB", moTa: "Studio 32,7m² tầng cao hướng Đông Nam, view nội khu, nhà trống, đang cho thuê. Giá bao thuế phí.", anh: ["1D9IQpZM72HguZYUgENog4wfzjEu_Uadp", "138l40wrnAYpdUahAbgksoH3TstLxAP7z", "1pgm53djrnal5ozsUmYq0m0IIr26LBCMS", "1ENO1DyWA-YjU8AxECVmq5LRHrMYVRFYB", "1RK2q8GuPCk818tyItVtBL6ThsUvyWAEX", "1DMmxevbcmVPN6reeS0DCBa7utDIXK_Q4"] },
+  { id: "g68", hinhThuc: "mua", phanKhu: "The Beverly Solari", toa: "BS9", tang: 5, loai: "2PN+", dienTich: 69, huong: "Đông Nam", noiThat: "Cơ bản (bếp, rèm)", gia: 3650, phapLy: "Sổ hồng", moTa: "Căn 2PN+ 69m² hướng Đông Nam, view nội khu hồ bơi, có bếp và rèm, đã có sổ hồng. Giá bao thuế phí, có thương lượng.", anh: ["18XZNXsOigfaBClJSGPp00e4glayV7yCl", "1embZCqwynSZCc8MEnbMjsu2TGpA6dveU", "1OTggvc6GjM8A8mJhPvCdzBA8z6ckB7AW", "1beQ4xEoYLjlTrRuNkkfB-lJadPErpqEb", "1P97y9rOOVr54k6lkHKO4LQl9iRHHXDdl"] },
+  { id: "g69", hinhThuc: "mua", phanKhu: "The Rainbow", toa: "S3.02", tang: 10, loai: "1PN+", dienTich: 47, huong: "Tây Bắc", noiThat: "Full (trừ tủ lạnh, máy giặt)", gia: 2200, phapLy: "Sổ hồng", moTa: "Căn 1PN+ 47m² hướng Tây Bắc, view hồ thiên nga, nội thất đầy đủ (trừ tủ lạnh, máy giặt), đã có sổ. Thuế phí mỗi bên tự chịu.", anh: ["16r2TkVYeAgjXncJfI7-aQGVUz8s-P8s1", "1YflNk9j7C_PxlvsUA7WWVv0L2lFFtJay", "1jaFC4ZharKMt0brbe2CLjIDHblFdG3HM", "1bUVkCERFeC1xveJAwcn0J0YjwGuygkAX", "1Te8UZMqG57jgQEJ6fuHASadI0grXUdqO", "1pkG-EgsltmMEIWytxSisYq1P2qtnBhUB"] },
+  { id: "g70", hinhThuc: "mua", phanKhu: "The Rainbow", toa: "S5.01", tang: 32, loai: "1PN+", dienTich: 52, huong: "Đông Bắc", noiThat: "Full", gia: 2200, phapLy: "Sổ hồng", moTa: "Căn 1PN+ 52m² tầng cao hướng Đông Bắc, view thoáng, full nội thất, đã có sổ, đang cho thuê. Giá bao thuế phí.", anh: ["1x8lVpfKm4Wk9UWIoFhOM4zy4puk7vwFB", "1XmLG2aYZz7ss_R8KnxP5aDEdmjV9_Ze0", "1BZx2hG8PKt3TLWOTYsEFZJvRv_wqfO7c", "16NfUAqfyMMHGWS2KTcCU6D2eaxdZmlEU", "1C0er1SczgPb7VKnvv1yLNk4k-VEVzNL_"] },
+  { id: "g71", hinhThuc: "mua", phanKhu: "The Rainbow", toa: "S5.03", tang: 19, loai: "1PN+", dienTich: 47, huong: "Đông Bắc", noiThat: "Full", gia: 2250, phapLy: "Sổ hồng", moTa: "Căn 1PN+ 47m² hướng Đông Bắc, full nội thất, đã có sổ, đang cho thuê. Giá bao thuế phí.", anh: ["1xpC0ThJgN9Slf91nraCbntFF9zWuwiIW", "1W9_i8LvFyUtNvpyTpB2tiXsplITXqPqF", "1HLAxRDETKFVIvLfJoPo7clz4W1aJA2pi", "1PBNW142AIODaZrERTO9BXgyWn_kHaz1r", "11WuvTwumwXgDhn_DGL1aJeh96bmZKcvZ", "1cBGMHl5ESN8bkDKE98XkuUxLJi4SBlhO"] },
+  { id: "g72", hinhThuc: "mua", phanKhu: "The Origami", toa: "S6.05", tang: 5, loai: "Studio", dienTich: 31.8, huong: "Tây Nam", noiThat: "Nhà trống", gia: 1590, phapLy: "Sổ hồng", moTa: "Studio 31,8m² hướng Tây Nam, view vườn Nhật nội khu, đã có sổ, đang có hợp đồng thuê đến 06/2027. Giá bao thuế phí.", anh: ["1pHYKvwfDX7UxOTOj9kMbYBnKblWr08Hj", "1oarSnAwLgEN7zK2e8fnhnisUfzIff-em", "1HUXuRGhVtVJudEGphPYrZ57A2T4_rNFU", "1G8O0sGiOxhkMoZNigH_QcwXph5IKo4qn"] }
+/*HET-DU-LIEU*/
+];
+</script>
+<!-- ===================== HẾT PHẦN CẦN SỬA ===================== -->
+
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top"><span class="wm"><b data-c="tenThuongHieu"></b><i data-c="chuPhuDauTrang"></i></span></a>
+    <nav><a href="#canho" data-t="nav_list"></a><a href="#vemin" data-t="nav_about"></a></nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ">
+      <button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="ring">
+      <svg viewBox="0 0 500 500" aria-hidden="true">
+        <defs>
+          <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7"/>
+            <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <g filter="url(#brush)" fill="none" stroke-linecap="round">
+          <g transform="rotate(135 250 250)" stroke="#1c1a17">
+            <circle class="s" cx="250" cy="250" r="205" stroke-width="34" style="--l:608"/>
+            <circle class="s" cx="250" cy="250" r="207" stroke-width="22" style="--l:823"/>
+            <circle class="s" cx="250" cy="250" r="209" stroke-width="12" style="--l:966"/>
+            <circle class="s" cx="250" cy="250" r="211" stroke-width="5" style="--l:1040"/>
+            <circle class="s" cx="250" cy="250" r="214" stroke-width="1.6" style="--l:1095"/>
+          </g>
+          <g transform="rotate(160 250 250)" stroke="#fbfaf7" stroke-width="1.3" opacity=".75">
+            <circle class="s" cx="250" cy="250" r="215" style="--l:430;--d:.2s"/>
+            <circle class="s" cx="250" cy="250" r="197" style="--l:300;--d:.2s"/>
+          </g>
+          <g transform="rotate(205 250 250)" stroke="#a07c3b">
+            <circle class="s" cx="250" cy="250" r="168" stroke-width="9" style="--l:733;--d:.35s"/>
+            <circle class="s" cx="250" cy="250" r="169" stroke-width="5" style="--l:836;--d:.35s"/>
+            <circle class="s" cx="250" cy="250" r="170" stroke-width="1.8" style="--l:900;--d:.35s"/>
+          </g>
+          <g transform="rotate(300 250 250)" stroke="#a07c3b" stroke-width="1" opacity=".6">
+            <circle class="s" cx="250" cy="250" r="177" style="--l:480;--d:.5s"/>
+          </g>
+        </g>
+      </svg>
+      <div class="txt">
+        <h1><span data-c="tenThuongHieu"></span><em data-c="chuPhu"></em></h1>
+        <p class="sub" data-c="khauHieu"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="canho">
+    <h2 class="reveal" data-t="sec_title"></h2>
+    <p class="reveal" data-t="sec_sub"></p>
+
+    <div class="filters reveal">
+      <div class="frow">
+        <div class="seg" role="group">
+          <button type="button" data-mode="thue" data-t="rent"></button><button type="button" data-mode="mua" data-t="buy"></button>
+        </div>
+        <label class="field"><span data-t="f_type"></span><select id="fType"></select></label>
+        <label class="field"><span data-t="f_dir"></span><select id="fDir"></select></label>
+        <label class="field"><span data-t="f_price"></span><select id="fPrice"></select></label>
+      </div>
+      <div class="chips" id="chips" role="group"></div>
+    </div>
+    <div class="favbar" id="favbar" hidden></div>
+
+    <div class="bar">
+      <span id="count"></span>
+      <label class="sort"><span data-t="sort"></span><select id="fSort"></select></label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sec" id="vemin">
+    <h2 class="reveal" data-t="about_title"></h2>
+    <p class="reveal" data-t="about_p"></p>
+    <div class="vals">
+      <div class="val reveal">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <h3 data-t="c1t"></h3><p data-t="c1d"></p>
+      </div>
+      <div class="val reveal">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <h3 data-t="c2t"></h3><p data-t="c2d"></p>
+      </div>
+      <div class="val reveal">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <h3 data-t="c3t"></h3><p data-t="c3d"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="co" data-c="congTy"></p>
+    <p data-c="diaChi"></p>
+  </footer>
+</div>
+
+<div class="fab">
+  <a id="fabCall"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  <a id="fabZalo" target="_blank" rel="noopener">Zalo</a>
+</div>
+
+<dialog id="dt"><div class="wrap" id="dtIn"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  const C = CAU_HINH, DATA = DANH_SACH_CAN;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  const T = {
+    vi: {
+      nav_list: 'Căn hộ', nav_about: 'Về mình',
+      sec_title: 'Căn hộ tuyển chọn', sec_sub: 'Cập nhật thường xuyên. Nhắn Zalo để nhận danh sách mới nhất.',
+      rent: 'Thuê', buy: 'Mua', f_type: 'Loại căn', f_dir: 'Hướng', f_price: 'Mức giá',
+      typeAll: 'Tất cả loại căn', dirAll: 'Tất cả hướng', priceAll: 'Tất cả mức giá', all: 'Tất cả',
+      matching: 'căn phù hợp', sort: 'Sắp xếp', sFeat: 'Nổi bật', sAsc: 'Giá thấp đến cao', sDesc: 'Giá cao đến thấp', sArea: 'Diện tích lớn nhất',
+      area: 'Diện tích', dir: 'Hướng', furn: 'Nội thất', legal: 'Pháp lý',
+      more: 'Tìm hiểu thêm', photos: 'ảnh', save: 'Lưu căn này', unsave: 'Bỏ lưu căn này', hot: 'Giá tốt', noPhoto: 'Chưa có ảnh căn hộ',
+      mil: 'triệu', bil: 'tỷ', perMonth: '/tháng',
+      empty1: 'Chưa có căn đúng tiêu chí bạn chọn.', empty2: 'Nhắn Zalo, mình sẽ báo ngay khi có căn phù hợp.',
+      emptySaved: 'Bạn chưa lưu căn nào.', zaloMe: 'Nhắn Zalo cho mình', reset: 'Xóa lọc',
+      saved: 'Đã lưu', viewSaved: 'Xem căn đã lưu', viewAll: 'Xem tất cả căn', sendSaved: 'Gửi cho {ten} qua Zalo',
+      copiedList: 'Đã chép danh sách. Bạn dán vào Zalo để gửi cho mình nhé.',
+      copiedMsg: 'Đã chép sẵn tin nhắn. Khi Zalo mở, bạn nhấn dán rồi gửi cho {ten} nhé.',
+      msgHi: 'Chào {ten}, mình quan tâm căn này:', linkLabel: 'Link căn hộ:',
+      back: 'Quay lại', share: 'Chia sẻ', prev: 'Ảnh trước', next: 'Ảnh sau', copied: 'Đã chép link',
+      info: 'Thông tin căn', zone: 'Phân khu', tower: 'Tòa', floor: 'Tầng', type: 'Loại căn', view: 'View',
+      form: 'Hình thức', forRent: 'Cho thuê', forSale: 'Bán', aboutUnit: 'Về căn này',
+      costRent: 'Chi phí thuê', monthly: 'Mỗi tháng', deposit: 'Đặt cọc', discuss: 'Trao đổi',
+      noteRent: 'Điều khoản thuê (thời hạn, thanh toán, nhận nhà) mình sẽ trao đổi rõ trước khi bạn quyết định.',
+      yieldT: 'Phân tích cho thuê', yieldP: 'Nếu mua căn này để cho thuê, bạn có thể thu về khoảng:',
+      yieldRent: 'Giá thuê mỗi tháng', yieldYear: 'Thu mỗi năm', yieldPct: 'Tỷ suất / năm',
+      yieldNote: 'Mức thuê ban đầu là ước tính tham khảo (khoảng 4,5%/năm trên giá mua). Bạn kéo thanh trượt để xem các mức khác; mình sẽ báo giá thuê thực tế của căn này khi bạn hỏi. Chưa trừ phí quản lý, thuế và thời gian trống người thuê.',
+      also: 'Có thể bạn cũng thích',
+      disc: 'Thông tin mang tính tham khảo, có thể thay đổi theo thời điểm. Liên hệ {ten} để xác nhận chi tiết và xem căn thực tế.',
+      call: 'Gọi ngay', zalo: 'Nhắn Zalo', callMe: 'Gọi cho {ten}',
+      about_title: 'Về mình', about_p: 'Mình là {ten}, tư vấn căn hộ {khu} tại {cty}. Mình làm việc theo ba cam kết đơn giản.',
+      c1t: 'Thông tin rõ ràng', c1d: 'Cung cấp thông tin một cách trung thực và chính xác.',
+      c2t: 'Phản hồi nhanh', c2d: 'Bạn nhắn Zalo hoặc gọi, mình sẽ trả lời sớm nhất có thể.',
+      c3t: 'Đồng hành cùng bạn', c3d: 'Trước, trong và sau khi nhận chìa khóa, mình luôn hỗ trợ trong khả năng của mình.'
+    },
+    en: {
+      nav_list: 'Apartments', nav_about: 'About me',
+      sec_title: 'Selected apartments', sec_sub: 'Updated regularly. Message me on Zalo for the latest list.',
+      rent: 'Rent', buy: 'Buy', f_type: 'Type', f_dir: 'Facing', f_price: 'Price range',
+      typeAll: 'All types', dirAll: 'All directions', priceAll: 'Any price', all: 'All',
+      matching: 'matching apartments', sort: 'Sort by', sFeat: 'Featured', sAsc: 'Price: low to high', sDesc: 'Price: high to low', sArea: 'Largest area',
+      area: 'Area', dir: 'Facing', furn: 'Furnishing', legal: 'Legal status',
+      more: 'View details', photos: 'photos', save: 'Save this apartment', unsave: 'Remove from saved', hot: 'Great price', noPhoto: 'No photo yet',
+      mil: 'million VND', bil: 'billion VND', perMonth: '/month',
+      empty1: 'No apartment matches your filters yet.', empty2: "Message me on Zalo and I'll let you know as soon as a suitable one comes up.",
+      emptySaved: "You haven't saved any apartments yet.", zaloMe: 'Message me on Zalo', reset: 'Clear filters',
+      saved: 'Saved', viewSaved: 'View saved', viewAll: 'View all', sendSaved: 'Send to {ten} on Zalo',
+      copiedList: 'List copied. Paste it into Zalo to send it to me.',
+      copiedMsg: 'Message copied. When Zalo opens, just paste it and send it to {ten}.',
+      msgHi: "Hi {ten}, I'm interested in this apartment:", linkLabel: 'Apartment link:',
+      back: 'Back', share: 'Share', prev: 'Previous photo', next: 'Next photo', copied: 'Link copied',
+      info: 'Apartment details', zone: 'Zone', tower: 'Building', floor: 'Floor', type: 'Type', view: 'View',
+      form: 'Listing type', forRent: 'For rent', forSale: 'For sale', aboutUnit: 'About this apartment',
+      costRent: 'Rental costs', monthly: 'Per month', deposit: 'Deposit', discuss: 'To be discussed',
+      noteRent: "I'll go over the lease terms (duration, payment, handover) clearly with you before you decide.",
+      yieldT: 'Rental return', yieldP: 'If you buy this apartment to rent out, you could earn around:',
+      yieldRent: 'Monthly rent', yieldYear: 'Yearly income', yieldPct: 'Yield / year',
+      yieldNote: 'The starting rent is a rough estimate (about 4.5% a year on the purchase price). Drag the slider to see other levels, and ask me for the actual rent of this apartment. Before management fees, taxes and vacancy periods.',
+      also: 'You may also like',
+      disc: 'Information is for reference and may change over time. Contact {ten} to confirm details and to view the apartment in person.',
+      call: 'Call now', zalo: 'Message on Zalo', callMe: 'Call {ten}',
+      about_title: 'About me', about_p: "I'm {ten}, an apartment consultant for {khu} at {cty}. I work by three simple promises.",
+      c1t: 'Clear information', c1d: 'Honest and accurate information, always.',
+      c2t: 'Quick replies', c2d: "Message me on Zalo or call, and I'll reply as soon as I can.",
+      c3t: 'By your side', c3d: "Before, during and after you get your keys, I'll help in any way I can."
+    }
+  };
+  const TYPES = ['Studio', '1PN', '1PN+', '2PN', '2PN+', '3PN'];
+  const DIRS = ['Đông', 'Tây', 'Nam', 'Bắc', 'Đông Nam', 'Đông Bắc', 'Tây Nam', 'Tây Bắc'];
+  const DIR_EN = { 'Đông': 'East', 'Tây': 'West', 'Nam': 'South', 'Bắc': 'North', 'Đông Nam': 'Southeast', 'Đông Bắc': 'Northeast', 'Tây Nam': 'Southwest', 'Tây Bắc': 'Northwest' };
+  const PRICES = {
+    thue: [
+      { k: 'a', vi: 'Dưới 10 triệu', en: 'Under 10 million', ok: g => g < 10 },
+      { k: 'b', vi: '10 – 20 triệu', en: '10 – 20 million', ok: g => g >= 10 && g <= 20 },
+      { k: 'c', vi: 'Trên 20 triệu', en: 'Over 20 million', ok: g => g > 20 }
+    ],
+    mua: [
+      { k: 'a', vi: 'Dưới 2 tỷ', en: 'Under 2 billion', ok: g => g < 2000 },
+      { k: 'b', vi: '2 – 3 tỷ', en: '2 – 3 billion', ok: g => g >= 2000 && g < 3000 },
+      { k: 'c', vi: '3 – 6 tỷ', en: '3 – 6 billion', ok: g => g >= 3000 && g <= 6000 },
+      { k: 'd', vi: 'Trên 6 tỷ', en: 'Over 6 billion', ok: g => g > 6000 }
+    ]
+  };
+  const ICON = {
+    heart: '<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+    home: '<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>',
+    left: '<svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>',
+    right: '<svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>'
+  };
+
+  let lang = store.get('lang', 'vi');
+  if (!T[lang]) lang = 'vi';
+  const cfg = k => (lang === 'en' && C[k + 'En']) || C[k] || '';
+  const t = k => (T[lang][k] || '').replace(/\{ten\}/g, cfg('tenGoi')).replace(/\{khu\}/g, C.khuVuc).replace(/\{cty\}/g, cfg('congTy'));
+  const favs = new Set(store.get('favs', []));
+  const byId = {};
+  DATA.forEach(l => { byId[String(l.id)] = l; });
+  const S = { mode: DATA.some(l => l.hinhThuc === 'thue') ? 'thue' : 'mua', type: '', dir: '', price: '', zone: '', sort: 'feat', saved: false };
+
+  const img = (a, w) => /[\/.]/.test(a) ? a : 'https://drive.google.com/thumbnail?id=' + a + '&sz=w' + w;
+  const num = n => Number(n).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: 2 });
+  const money = g => g >= 1000 ? num(g / 1000) + ' ' + t('bil') : num(g) + ' ' + t('mil');
+  const priceText = l => l.hinhThuc === 'thue' ? money(l.gia) + t('perMonth') : money(l.gia);
+  const typeLabel = x => lang === 'en' ? String(x).replace('PN', 'BR') : x;
+  const dirLabel = d => lang === 'en' ? (DIR_EN[d] || d) : d;
+  const unitUrl = l => location.href.split('#')[0] + '#can=' + encodeURIComponent(l.id);
+  const unitLine = l => [l.phanKhu + (l.toa ? ' ' + l.toa : ''), l.loai && typeLabel(l.loai), l.dienTich && num(l.dienTich) + ' m²', priceText(l)].filter(Boolean).join(' · ');
+
+  /* ---------- Reveal on scroll ---------- */
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' })
+    : null;
+  const reveal = root => root.querySelectorAll('.reveal:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  /* ---------- Contact ---------- */
+  const tel = 'tel:' + C.soDienThoai.replace(/[^\d+]/g, '');
+  const zalo = 'https://zalo.me/' + C.soZalo.replace(/\D/g, '');
+  $('#fabCall').href = tel;
+  $('#fabZalo').href = zalo;
+
+  let toastTimer = 0;
+  function toast(msg) {
+    const el = $('#toast'), host = dt.open ? dt : document.body;
+    if (el.parentNode !== host) host.appendChild(el);
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('on'), 3200);
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    fallbackCopy(text);
+    return Promise.resolve();
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0';
+    (dt.open ? dt : document.body).appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+
+  /* ---------- Cards ---------- */
+  function card(l) {
+    const n = (l.anh || []).length, rent = l.hinhThuc === 'thue', on = favs.has(String(l.id));
+    const rows = [
+      [t('area'), l.dienTich && num(l.dienTich) + ' m²'],
+      [t('dir'), l.huong && dirLabel(l.huong)],
+      [t('furn'), l.noiThat],
+      [t('legal'), !rent && l.phapLy]
+    ].filter(r => r[1]);
+    return '<article class="card reveal" data-id="' + esc(l.id) + '">' +
+      '<div class="ph">' +
+        (n ? '<img src="' + esc(img(l.anh[0], 800)) + '" alt="' + esc(l.phanKhu) + '" loading="lazy" referrerpolicy="no-referrer">'
+           : '<div class="noph">' + ICON.home + '<span>' + t('noPhoto') + '</span></div>') +
+        (l.giaTot ? '<span class="tag">' + t('hot') + '</span>' : '') +
+        '<button class="fav" type="button" aria-pressed="' + on + '" aria-label="' + t(on ? 'unsave' : 'save') + '">' + ICON.heart + '</button>' +
+        (n > 1 ? '<span class="cnt">' + n + ' ' + t('photos') + '</span>' : '') +
+      '</div>' +
+      '<div class="cb"><h3>' + esc(l.phanKhu) + '</h3><div class="price">' + priceText(l) + '</div>' +
+        '<dl class="specs">' + rows.map(r => '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl>' +
+        '<button class="btn more" type="button">' + t('more') + ' <span aria-hidden="true">›</span></button>' +
+      '</div></article>';
+  }
+
+  /* ---------- Filters & list ---------- */
+  function opts(sel, list, cur) {
+    sel.innerHTML = list.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('');
+  }
+  function buildSelects() {
+    opts($('#fType'), [['', t('typeAll')]].concat(TYPES.map(x => [x, typeLabel(x)])), S.type);
+    opts($('#fDir'), [['', t('dirAll')]].concat(DIRS.map(x => [x, dirLabel(x)])), S.dir);
+    opts($('#fPrice'), [['', t('priceAll')]].concat(PRICES[S.mode].map(p => [p.k, p[lang]])), S.price);
+    opts($('#fSort'), [['feat', t('sFeat')], ['asc', t('sAsc')], ['desc', t('sDesc')], ['area', t('sArea')]], S.sort);
+    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
+  }
+  function base(l) {
+    if (l.hinhThuc !== S.mode) return false;
+    if (S.type && l.loai !== S.type) return false;
+    if (S.dir && l.huong !== S.dir) return false;
+    if (S.price) {
+      const p = PRICES[S.mode].find(p => p.k === S.price);
+      if (p && !p.ok(l.gia)) return false;
+    }
+    return true;
+  }
+  function renderFavbar() {
+    const bar = $('#favbar');
+    if (!favs.size && !S.saved) { bar.hidden = true; return; }
+    bar.hidden = false;
+    bar.innerHTML = '<span>' + ICON.heart + t('saved') + ' <b>' + favs.size + '</b></span><span class="sp"></span>' +
+      '<button type="button" class="lnk" id="favView">' + t(S.saved ? 'viewAll' : 'viewSaved') + '</button>' +
+      (favs.size ? '<button type="button" class="lnk" id="favSend">' + t('sendSaved') + '</button>' : '');
+  }
+  function render() {
+    renderFavbar();
+    const pool = DATA.filter(base);
+    const zones = [], cnt = {};
+    pool.forEach(l => {
+      if (!(l.phanKhu in cnt)) { zones.push(l.phanKhu); cnt[l.phanKhu] = 0; }
+      cnt[l.phanKhu]++;
+    });
+    if (S.zone && !cnt[S.zone]) S.zone = '';
+    $('#chips').innerHTML = [['', t('all'), pool.length]].concat(zones.map(z => [z, z, cnt[z]]))
+      .map(c => '<button type="button" class="chip" data-zone="' + esc(c[0]) + '" aria-pressed="' + (!S.saved && c[0] === S.zone) + '">' + esc(c[1]) + '<small>' + c[2] + '</small></button>').join('');
+
+    let list = S.saved ? DATA.filter(l => favs.has(String(l.id))) : pool.filter(l => !S.zone || l.phanKhu === S.zone);
+    if (S.sort === 'feat') list = list.slice().sort((a, b) => (b.giaTot ? 1 : 0) - (a.giaTot ? 1 : 0));
+    if (S.sort === 'asc') list = list.slice().sort((a, b) => a.gia - b.gia);
+    if (S.sort === 'desc') list = list.slice().sort((a, b) => b.gia - a.gia);
+    if (S.sort === 'area') list = list.slice().sort((a, b) => (b.dienTich || 0) - (a.dienTich || 0));
+
+    const filtered = S.type || S.dir || S.price || S.zone;
+    $('#count').textContent = list.length + ' ' + t('matching');
+    $('#grid').innerHTML = list.length
+      ? list.map(card).join('')
+      : S.saved
+        ? '<div class="empty"><p>' + t('emptySaved') + '</p></div>'
+        : '<div class="empty"><p>' + t('empty1') + '</p><p>' + t('empty2') + '</p><div class="acts">' +
+            '<a class="btn" href="' + zalo + '" target="_blank" rel="noopener">' + t('zaloMe') + '</a>' +
+            (filtered ? '<button type="button" class="btn alt" id="reset">' + t('reset') + '</button>' : '') + '</div></div>';
+    reveal($('#grid'));
+  }
+
+  $('#fType').addEventListener('change', e => { S.type = e.target.value; S.saved = false; render(); });
+  $('#fDir').addEventListener('change', e => { S.dir = e.target.value; S.saved = false; render(); });
+  $('#fPrice').addEventListener('change', e => { S.price = e.target.value; S.saved = false; render(); });
+  $('#fSort').addEventListener('change', e => { S.sort = e.target.value; render(); });
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+    if (S.mode === b.dataset.mode && !S.saved) return;
+    S.mode = b.dataset.mode; S.price = ''; S.zone = ''; S.saved = false;
+    buildSelects(); render();
+  }));
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (b) { S.zone = b.dataset.zone; S.saved = false; render(); }
+  });
+  $('#favbar').addEventListener('click', e => {
+    if (e.target.closest('#favView')) { S.saved = !S.saved; render(); }
+    if (e.target.closest('#favSend')) {
+      const items = DATA.filter(l => favs.has(String(l.id)));
+      copy(items.map(l => '• ' + unitLine(l) + '\n  ' + unitUrl(l)).join('\n'));
+      toast(t('copiedList'));
+      window.open(zalo, '_blank', 'noopener');
+    }
+  });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('#reset')) {
+      S.type = S.dir = S.price = S.zone = '';
+      buildSelects(); render();
+      return;
+    }
+    const f = e.target.closest('.fav');
+    if (f) {
+      const id = f.closest('[data-id]').dataset.id;
+      favs.has(id) ? favs.delete(id) : favs.add(id);
+      store.set('favs', Array.from(favs));
+      document.querySelectorAll('.card[data-id]').forEach(c => {
+        if (c.dataset.id !== id) return;
+        const b = c.querySelector('.fav');
+        b.setAttribute('aria-pressed', favs.has(id));
+        b.setAttribute('aria-label', t(favs.has(id) ? 'unsave' : 'save'));
+      });
+      if (S.saved) render(); else renderFavbar();
+      return;
+    }
+    const c = e.target.closest('.card');
+    if (c) openUnit(c.dataset.id);
+  });
+
+  /* ---------- Detail page ---------- */
+  const dt = $('#dt'), dtIn = $('#dtIn');
+  let depth = 0, gi = 0, cur = null;
+
+  function openUnit(id) {
+    depth++;
+    location.hash = 'can=' + encodeURIComponent(id);
+  }
+  function goBack() {
+    if (depth > 0) { depth--; history.back(); }
+    else { history.replaceState(null, '', location.pathname + location.search); route(); }
+  }
+  function route() {
+    const m = location.hash.match(/^#can=(.+)$/);
+    const l = m && byId[decodeURIComponent(m[1])];
+    if (l) showDetail(l);
+    else if (dt.open) { dt.close(); document.documentElement.classList.remove('lock'); cur = null; }
+  }
+
+  function yieldBox(l) {
+    const b = +(l.gia * 0.045 / 12).toFixed(1);
+    const lo = Math.max(1, +(b * 0.6).toFixed(1)), hi = +(b * 1.6).toFixed(1);
+    return '<div class="box yield"><h3>' + t('yieldT') + '</h3><p>' + t('yieldP') + '</p>' +
+      '<label for="rs"><span>' + t('yieldRent') + '</span><b id="rv"></b></label>' +
+      '<input id="rs" type="range" min="' + lo + '" max="' + hi + '" step="0.5" value="' + b + '">' +
+      '<div class="big"><div><small>' + t('yieldYear') + '</small><b id="ry"></b></div><div><small>' + t('yieldPct') + '</small><b id="rp"></b></div></div>' +
+      '<div class="meter"><i id="rg"></i></div>' +
+      '<p class="note">' + t('yieldNote') + '</p></div>';
+  }
+  function yieldCalc(l) {
+    const rs = $('#rs');
+    if (!rs) return;
+    const f = () => {
+      const r = +rs.value, y = r * 12, p = y / l.gia * 100;
+      $('#rv').textContent = num(r) + ' ' + t('mil');
+      $('#ry').textContent = y >= 1000 ? num(+(y / 1000).toFixed(2)) + ' ' + t('bil') : Math.round(y) + ' ' + t('mil');
+      $('#rp').textContent = num(+p.toFixed(1)) + '%';
+      $('#rg').style.width = Math.min(100, p * 12) + '%';
+    };
+    rs.addEventListener('input', f);
+    f();
+  }
+
+  function showDetail(l, keepImg) {
+    cur = l;
+    const rent = l.hinhThuc === 'thue';
+    const photos = l.anh || [];
+    const tags = [l.loai && typeLabel(l.loai), l.dienTich && num(l.dienTich) + ' m²', l.huong && dirLabel(l.huong), l.noiThat, l.view].filter(Boolean);
+    const info = [
+      ['zone', l.phanKhu], ['tower', l.toa], ['floor', l.tang], ['type', l.loai && typeLabel(l.loai)],
+      ['area', l.dienTich && num(l.dienTich) + ' m²'], ['dir', l.huong && dirLabel(l.huong)], ['view', l.view],
+      ['furn', l.noiThat], ['legal', !rent && l.phapLy], ['form', t(rent ? 'forRent' : 'forSale')]
+    ].filter(r => r[1] != null && r[1] !== '' && r[1] !== false);
+    const also = DATA.filter(x => x !== l && x.hinhThuc === l.hinhThuc)
+      .sort((a, b) => (b.phanKhu === l.phanKhu) - (a.phanKhu === l.phanKhu)).slice(0, 3);
+
+    dtIn.innerHTML =
+      '<div class="dt-top"><button class="pill" type="button" id="dtBack">‹ ' + t('back') + '</button>' +
+        '<button class="pill" type="button" id="dtShare">' + t('share') + '</button></div>' +
+      '<div class="gal"><div class="main">' +
+        (photos.length ? '<img id="gImg" alt="" referrerpolicy="no-referrer">' : '<div class="noph">' + ICON.home + '<span>' + t('noPhoto') + '</span></div>') +
+        (photos.length > 1
+          ? '<button class="nav prev" type="button" aria-label="' + t('prev') + '">' + ICON.left + '</button>' +
+            '<button class="nav next" type="button" aria-label="' + t('next') + '">' + ICON.right + '</button>' +
+            '<span class="cnt" id="gIdx"></span>'
+          : '') +
+      '</div>' +
+      (photos.length > 1
+        ? '<div class="thumbs">' + photos.map((a, i) => '<button type="button" data-i="' + i + '"><img src="' + esc(img(a, 200)) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>').join('') + '</div>'
+        : '') +
+      '</div>' +
+      '<div class="dt-head"><h2>' + esc(l.phanKhu) + '</h2><div class="price">' + priceText(l) + '</div></div>' +
+      '<div class="tags">' + tags.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' +
+      '<div class="box"><h3>' + t('info') + '</h3><dl class="info">' +
+        info.map(r => '<div><dt>' + t(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl></div>' +
+      (l.moTa ? '<div class="box desc"><h3>' + t('aboutUnit') + '</h3><p>' + esc(l.moTa) + '</p></div>' : '') +
+      (rent
+        ? '<div class="box"><h3>' + t('costRent') + '</h3><div class="cost">' +
+            '<div><span>' + t('monthly') + '</span><b>' + money(l.gia) + '</b></div>' +
+            '<div><span>' + t('deposit') + '</span><b>' + esc(l.datCoc || t('discuss')) + '</b></div></div>' +
+            '<p class="note">' + t('noteRent') + '</p></div>'
+        : yieldBox(l)) +
+      (also.length ? '<h3 class="also-t">' + t('also') + '</h3><div class="grid">' + also.map(card).join('') + '</div>' : '') +
+      '<p class="disc">' + esc(t('disc')) + '</p>' +
+      '<div class="cta-bar"><a class="btn" href="' + tel + '">' + t('call') + '</a>' +
+        '<a class="btn alt" id="dtZalo" href="' + zalo + '" target="_blank" rel="noopener">' + t('zalo') + '</a></div>';
+
+    $('#dtBack').addEventListener('click', goBack);
+    $('#dtShare').addEventListener('click', share);
+    $('#dtZalo').addEventListener('click', () => {
+      copy(t('msgHi') + '\n' + unitLine(l) + '\n' + t('linkLabel') + ' ' + unitUrl(l));
+      toast(t('copiedMsg'));
+    });
+    if (photos.length > 1) {
+      const main = dtIn.querySelector('.main');
+      dtIn.querySelector('.prev').addEventListener('click', () => setImg(gi - 1));
+      dtIn.querySelector('.next').addEventListener('click', () => setImg(gi + 1));
+      dtIn.querySelector('.thumbs').addEventListener('click', e => {
+        const b = e.target.closest('[data-i]');
+        if (b) setImg(+b.dataset.i);
+      });
+      let x0 = null;
+      main.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+      main.addEventListener('touchend', e => {
+        if (x0 == null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) setImg(gi + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+    }
+    if (!dt.open) { dt.showModal(); document.documentElement.classList.add('lock'); }
+    if (!keepImg) dt.scrollTop = 0;
+    setImg(keepImg ? gi : 0);
+    yieldCalc(l);
+    reveal(dtIn);
+  }
+
+  function setImg(i) {
+    const p = (cur && cur.anh) || [];
+    if (!p.length) return;
+    gi = (i + p.length) % p.length;
+    const im = $('#gImg');
+    im.src = img(p[gi], 1600);
+    im.alt = cur.phanKhu + ' – ' + (gi + 1) + '/' + p.length;
+    const idx = $('#gIdx');
+    if (idx) idx.textContent = (gi + 1) + '/' + p.length;
+    dtIn.querySelectorAll('.thumbs button').forEach((b, j) => b.setAttribute('aria-current', j === gi));
+  }
+
+  async function share() {
+    const url = location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title: document.title, url: url }); } catch (e) {}
+      return;
+    }
+    await copy(url);
+    toast(t('copied'));
+  }
+
+  dt.addEventListener('cancel', e => { e.preventDefault(); goBack(); });
+  dt.addEventListener('keydown', e => {
+    if (/^(SELECT|INPUT)$/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowLeft') setImg(gi - 1);
+    if (e.key === 'ArrowRight') setImg(gi + 1);
+  });
+  window.addEventListener('hashchange', route);
+
+  /* ---------- Language ---------- */
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll('[data-c]').forEach(el => { el.textContent = cfg(el.dataset.c); });
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    $('#fabCall').setAttribute('aria-label', t('callMe'));
+    document.title = (lang === 'en' ? C.khuVuc + ' apartments' : 'Căn hộ ' + C.khuVuc) + ' – ' + C.tenThuongHieu;
+    buildSelects();
+    render();
+    if (cur && dt.open) showDetail(cur, true);
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    store.set('lang', lang);
+    applyLang();
+  }));
+
+  applyLang();
+  reveal(document);
+  route();
+})();
+</script>
+</body>
+</html>
