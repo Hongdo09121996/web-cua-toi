@@ -174,7 +174,7 @@ function val(k){return ($('#f_'+k).value||'').trim()}
 function fill(r){if(r.nam&&!$('#f_nam').value)$('#f_nam').value=r.nam;['loai','khu','pn','dt','gia','huong','noithat','phaply','toa','ma','tang','view','coc','mota'].forEach(k=>{if(r[k])$('#f_'+k).value=r[k]});$('#tot').checked=!!r.tot;dupCheck();
   $('#warn').innerHTML=r.ghi&&r.ghi.length?r.ghi.map(x=>`<div class="note">${x}</div>`).join(''):'';check()}
 /* ---- kiểm tra trùng với căn đã đăng trên web ---- */
-const POSTED_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSHcr70-ByPB3DYMUNAXX4LMPpR8-XhCUyEAeGtUbtQSMS6qL1ETe6HHb1LgS4-EOynheizpYY2lwLn/pub?gid=553047661&single=true&output=csv';
+const POSTED_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vS7v1MBmD9Wk1O6bAs8AztSs2xOFW6J3W-cUmRXEu9nikPSU--G_HhYvQnesu0l_GXpfKSbYJQwHF7u/pub?gid=0&single=true&output=csv';
 let POSTED=null,postedErr='',DUP={level:'',hits:[]};
 const escH=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function csvParse(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
