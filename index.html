@@ -82,6 +82,13 @@ header nav a:hover{color:var(--ink)}
 
 /* bộ lọc */
 .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:8px 0 22px}
+.srch{flex:1 1 100%;position:relative;display:flex;align-items:center}
+.srch svg{position:absolute;left:14px;color:var(--mute);pointer-events:none}
+.srch input{width:100%;height:50px;padding:0 44px 0 44px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.srch input:focus{outline:none;border-color:var(--ink)}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch button{position:absolute;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:var(--soft);font-size:20px;line-height:1;color:var(--ink);cursor:pointer}
+.srch-n{grid-column:1/-1;font-size:13.5px;color:var(--mute);margin:-6px 0 4px}
 .bar label{flex:1 1 140px;min-width:0}.bar label select{width:100%}
 .tabs{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--soft)}
 .tabs button{border:0;background:none;color:var(--mute);padding:9px 20px;border-radius:999px;font:500 15px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
@@ -329,6 +336,7 @@ const MANG_XA_HOI = {
 <section class="sec" id="canho"><h2>Căn hộ tuyển chọn</h2><p>Cập nhật thường xuyên. Nhắn Zalo để nhận danh sách mới nhất.</p></section>
 <div id="owner-warn" class="warn" hidden>Chưa có số điện thoại và Zalo. Bấm “Quản lý tin” để nhập.</div>
 <div class="bar">
+<div class="srch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fq" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm mã căn, VD: S2.03.15 hoặc BS8" aria-label="Tìm theo mã căn"><button type="button" id="fqx" aria-label="Xóa tìm kiếm" hidden>×</button></div>
 <div class="tabs" role="group" aria-label="Loại giao dịch"><button data-m="rent" aria-pressed="true">Thuê</button><button data-m="sale" aria-pressed="false">Mua</button></div>
 <label class="zsel">Phân khu<select id="fz"></select></label>
 <label>Loại căn<select id="fb"></select></label>
@@ -459,7 +467,23 @@ function chips(){const m=S.units.filter(u=>u.type===mode),by={};m.forEach(u=>{by
   const cur=$('#fz').value,zs=Object.keys(by);
   $('#chips').innerHTML=zs.length?[`<button type="button" class="chip" data-z="" aria-pressed="${!cur}">${T('Tất cả')} <small>${m.length}</small></button>`].concat(zs.map(z=>`<button type="button" class="chip" data-z="${esc(z)}" aria-pressed="${z===cur}">${esc(z)} <small>${by[z]}</small></button>`)).join(''):''}
 function favbar(){const n=favList().length,el=$('#favbar');if(!el)return;el.hidden=!n;if(n){$('#favtxt').innerHTML='♥ '+T('Đã lưu')+' <b>'+n+'</b> '+(en()?(n===1?'apartment':'apartments'):'căn');$('#favsee').textContent=onlyFav?T('Xem tất cả căn'):T('Xem căn đã lưu');$('#favsend').textContent=T('Gửi cho Đạt qua Zalo')}}
+/* ===== Tìm theo mã căn ===== */
+const qN=t=>String(t||'').toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function qMa(x){let v=String(x).toUpperCase().replace(/\s+/g,'');const c=v.replace(/[.\-\/]/g,''),m=c.match(/^([A-Z]+)(\d+)$/);
+  if(!/[.\-\/]/.test(v)&&m&&m[2].length>=5){const d=m[2];v=m[1]+d.slice(0,-4)+'.'+d.slice(-4,-2)+'.'+d.slice(-2)}
+  return v.split(/[.\-\/]/).filter(Boolean).map(g=>g.replace(/^([A-Z]*)0*(\d)/,'$1$2')).join('.')}
+function qMatch(u,q){const Q=qMa(q);const looksCode=/^[A-Za-z]{1,4}\s*\d/.test(q.trim())&&!/\s\S/.test(q.trim());
+  if(looksCode&&u.tower){const tw=qMa(u.tower),fl=(String(u.floor||'').match(/\d+/)||[''])[0];const U=fl?tw+'.'+(+fl):tw;
+    return U===Q||U.startsWith(Q+'.')||tw===Q||Q.startsWith(U+'.')}
+  if(looksCode&&!u.tower)return false;
+  const hay=qN([u.zone,u.tower,u.bedsText,u.dir,u.furn,u.view,u.desc,u.legal].join(' '));
+  return qN(q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w))}
 function render(){
+  const q=($('#fq')||{}).value?$('#fq').value.trim():'';$('#fqx').hidden=!q;
+  if(q){const L=S.units.filter(u=>qMatch(u,q)).sort((a,c)=>c.hot-a.hot);chips();favbar();
+    $('#rcnt').textContent=en()?`${L.length} result${L.length===1?'':'s'} for “${q}”`:`${L.length} căn khớp “${q}”`;$('#clr').hidden=false;
+    $('#grid').innerHTML=L.length?L.map(card).join(''):'<div class="empty" style="grid-column:1/-1"><p>'+(en()?'No apartment matches this code.':'Chưa thấy căn nào khớp mã này trên web.')+'</p><p>'+T('Nhắn Zalo, mình sẽ báo ngay khi có căn phù hợp.')+'</p><div class="cta" style="justify-content:center;margin-top:14px"><a class="btn" data-zalo target="_blank" rel="noopener">'+T('Nhắn Zalo cho mình')+'</a></div></div>';
+    $$('[data-zalo]').forEach(a=>a.href=zl());return}
   const z=$('#fz').value,b=$('#fb').value,d=$('#fd').value,r=PR[mode][$('#fp').value];
   const filtered=!!(z||b||d||$('#fp').value);
   let L=onlyFav?favList():S.units.filter(u=>u.type===mode&&(!z||u.zone===z)&&(!b||typeKey(u)===b)&&(!d||dirKey(u)===d)&&(!r||(u.price>=r[0]&&u.price<r[1])));
@@ -471,8 +495,12 @@ function render(){
   $('#grid').innerHTML=L.length?L.map(card).join(''):(onlyFav?'<div class="empty" style="grid-column:1/-1"><p>'+T('Bạn chưa lưu căn nào.')+'</p></div>':'<div class="empty" style="grid-column:1/-1"><p>'+T('Chưa có căn đúng tiêu chí bạn chọn.')+'</p><p>'+T('Nhắn Zalo, mình sẽ báo ngay khi có căn phù hợp.')+'</p><div class="cta" style="justify-content:center;margin-top:14px"><a class="btn" data-zalo target="_blank" rel="noopener">'+T('Nhắn Zalo cho mình')+'</a>'+(filtered?'<button class="btn ghost" type="button" data-clr>'+T('Xóa lọc')+'</button>':'')+'</div></div>');
   $$('[data-zalo]').forEach(a=>a.href=zl());
 }
-function clearFilters(){['#fz','#fb','#fd','#fp'].forEach(x=>{$(x).value=''});onlyFav=false;render()}
+function clearFilters(){['#fz','#fb','#fd','#fp','#fq'].forEach(x=>{$(x).value=''});onlyFav=false;render()}
 $('#clr').onclick=clearFilters;
+let fqT;$('#fq').addEventListener('input',()=>{clearTimeout(fqT);fqT=setTimeout(render,200)});
+$('#fq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#fq').blur();render()}});
+$('#fqx').onclick=()=>{$('#fq').value='';render();$('#fq').focus()};
+['#fz','#fb','#fd','#fp'].forEach(x=>$(x).addEventListener('input',()=>{if($('#fq').value){$('#fq').value='';render()}}));
 $('#fs').addEventListener('input',e=>{sortBy=e.target.value;render()});
 $('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;$('#fz').value=c.dataset.z;onlyFav=false;render()});
 $('#grid').addEventListener('click',e=>{
